@@ -25,20 +25,35 @@ flowchart LR
 |---|---|---|
 | `db/` | Migrations και tests σχήματος | v0.1 |
 | `docs/` | [ER diagram και σχεδιαστικές επιλογές](docs/er-diagram.md) | v0.1 |
-| `services/pipeline/` | Connectors, worker, Spark jobs (Python) | v0.2, v0.4 |
+| `mock-sources/` | Τρεις mock πλατφόρμες με διαφορετικά σχήματα | v0.2 |
+| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), αργότερα Spark jobs (Python) | v0.2, v0.4 |
 | `apps/api/` | REST API (Fastify, TypeScript) | v0.3 |
 | `apps/web/` | React front-end | v0.5 |
 
 ## Εκτέλεση
 
-Χρειάζονται Docker και Node.js 22 ή νεότερο.
+Χρειάζονται Docker, Node.js 22+ και Python 3.11+.
 
 ```bash
 cp .env.example .env
 npm install
-npm run infra:up     # PostgreSQL και Redis
+npm run infra:up     # PostgreSQL, Redis και mock πηγές
 npm run db:migrate   # δημιουργία πινάκων
 npm test
+```
+
+### Συγχρονισμός πηγών
+
+```bash
+cd services/pipeline
+python -m venv .venv
+.venv\Scripts\activate          # Windows (cmd)
+source .venv/bin/activate         # Linux / macOS
+pip install -r requirements.txt
+
+python -m pipeline sync all --mode full
+python -m pipeline sync all --mode incremental
+python -m pytest
 ```
 
 Τερματισμός: `npm run infra:down` (τα δεδομένα διατηρούνται).
