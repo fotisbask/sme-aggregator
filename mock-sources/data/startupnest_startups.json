@@ -1,0 +1,6518 @@
+[
+  {
+    "id": "sn_00001",
+    "startup": {
+      "name": "GreenMind",
+      "pitch": "GreenMind is building a smart hotel concierge for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Chios",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenmind-1",
+      "website": "https://greenmind-1.example"
+    },
+    "updated": 1789747947
+  },
+  {
+    "id": "sn_00002",
+    "startup": {
+      "name": "AgroNest",
+      "pitch": "AgroNest is building a remote physiotherapy app for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Backend, Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      },
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agronest-2",
+      "website": "https://agronest-2.example"
+    },
+    "updated": 1793678272
+  },
+  {
+    "id": "sn_00003",
+    "startup": {
+      "name": "GreenBit",
+      "pitch": "GreenBit is building a route optimisation software for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenbit-3",
+      "website": "https://greenbit-3.example"
+    },
+    "updated": 1792188462
+  },
+  {
+    "id": "sn_00004",
+    "startup": {
+      "name": "AgroNest",
+      "pitch": "AgroNest is building a exam preparation app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Backend, ML",
+    "seeking": [
+      {
+        "role": "Videography",
+        "type": "partner"
+      },
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agronest-4",
+      "website": "https://agronest-4.example"
+    },
+    "updated": 1795057411
+  },
+  {
+    "id": "sn_00005",
+    "startup": {
+      "name": "SeaFlow",
+      "pitch": "SeaFlow is building a ev charging network app for households and businesses. We are running a pilot with a municipality.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seaflow-5",
+      "website": "https://seaflow-5.example"
+    },
+    "updated": 1790609322
+  },
+  {
+    "id": "sn_00006",
+    "startup": {
+      "name": "MediBit",
+      "pitch": "MediBit is building a warehouse management app for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medibit-6",
+      "website": "https://medibit-6.example"
+    },
+    "updated": 1789230369
+  },
+  {
+    "id": "sn_00007",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a expense tracking app for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Security, Data science, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "expense tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-7",
+      "website": "https://heliolab-7.example"
+    },
+    "updated": 1790563742
+  },
+  {
+    "id": "sn_00008",
+    "startup": {
+      "name": "Eduly",
+      "pitch": "Eduly is building a last mile delivery platform for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Kavala",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Backend, ML, Mobile apps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduly-8",
+      "website": "https://eduly-8.example"
+    },
+    "updated": 1791754482
+  },
+  {
+    "id": "sn_00009",
+    "startup": {
+      "name": "AuraLoop",
+      "pitch": "AuraLoop is building a smart irrigation sensors for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps, Data science, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auraloop-9",
+      "website": "https://auraloop-9.example"
+    },
+    "updated": 1789521422
+  },
+  {
+    "id": "sn_00010",
+    "startup": {
+      "name": "MediWave",
+      "pitch": "MediWave is building a adaptive learning platform for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev, Backend, ML",
+    "seeking": [
+      {
+        "role": "Videography",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/mediwave-10",
+      "website": "https://mediwave-10.example"
+    },
+    "updated": 1788377890
+  },
+  {
+    "id": "sn_00011",
+    "startup": {
+      "name": "AuraBit",
+      "pitch": "AuraBit is building a crop monitoring app for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "crop monitoring app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurabit-11",
+      "website": "https://aurabit-11.example"
+    },
+    "updated": 1791728686
+  },
+  {
+    "id": "sn_00012",
+    "startup": {
+      "name": "MyrtoFlow",
+      "pitch": "MyrtoFlow is building a nutrition tracking app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Data science, Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "nutrition tracking app"
+    ],
+    "public_links": {
+      "profile": "",
+      "website": "https://myrtoflow-12.example"
+    },
+    "updated": 1789312146
+  },
+  {
+    "id": "sn_00013",
+    "startup": {
+      "name": "PayNest",
+      "pitch": "PayNest is building a energy monitoring platform for households and businesses. We are running a pilot with a municipality.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Data science, Backend, DevOps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "energy monitoring platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paynest-13",
+      "website": "https://paynest-13.example"
+    },
+    "updated": 1789090913
+  },
+  {
+    "id": "sn_00014",
+    "startup": {
+      "name": "OliveLab",
+      "pitch": "OliveLab is building a marketplace for Greek makers for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Photography",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivelab-14",
+      "website": "https://olivelab-14.example"
+    },
+    "updated": 1788307358
+  },
+  {
+    "id": "sn_00015",
+    "startup": {
+      "name": "Olively",
+      "pitch": "Olively is building a smart hotel concierge for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olively-15",
+      "website": "https://olively-15.example"
+    },
+    "updated": 1793435257
+  },
+  {
+    "id": "sn_00016",
+    "startup": {
+      "name": "MyrtoLab",
+      "pitch": "MyrtoLab is building a language exchange app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Kavala",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Web Dev, Backend, ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtolab-16",
+      "website": "https://myrtolab-16.example"
+    },
+    "updated": 1796939500
+  },
+  {
+    "id": "sn_00017",
+    "startup": {
+      "name": "Cargoly",
+      "pitch": "Cargoly is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Mobile apps, Data science, Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargoly-17",
+      "website": "https://cargoly-17.example"
+    },
+    "updated": 1789311792
+  },
+  {
+    "id": "sn_00018",
+    "startup": {
+      "name": "CargoBit",
+      "pitch": "CargoBit is building a smart irrigation sensors for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Mobile apps, ML",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargobit-18",
+      "website": "https://cargobit-18.example"
+    },
+    "updated": 1792131770
+  },
+  {
+    "id": "sn_00019",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a local experiences booking platform for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-19",
+      "website": "https://heliolab-19.example"
+    },
+    "updated": 1788426968
+  },
+  {
+    "id": "sn_00020",
+    "startup": {
+      "name": "MyrtoBit",
+      "pitch": "MyrtoBit is building a smart irrigation sensors for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "Food production",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtobit-20",
+      "website": "https://myrtobit-20.example"
+    },
+    "updated": 1788960185
+  },
+  {
+    "id": "sn_00021",
+    "startup": {
+      "name": "GreenGo",
+      "pitch": "GreenGo is building a appointment booking platform for clinics and patients. Privacy and security are central to our design.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greengo-21",
+      "website": "https://greengo-21.example"
+    },
+    "updated": 1788356390
+  },
+  {
+    "id": "sn_00022",
+    "startup": {
+      "name": "CargoLab",
+      "pitch": "CargoLab is building a last mile delivery platform for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Backend, Mobile apps, ML",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargolab-22",
+      "website": "https://cargolab-22.example"
+    },
+    "updated": 1791397659
+  },
+  {
+    "id": "sn_00023",
+    "startup": {
+      "name": "AgroFlow",
+      "pitch": "AgroFlow is building a last mile delivery platform for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agroflow-23",
+      "website": "https://agroflow-23.example"
+    },
+    "updated": 1788928666
+  },
+  {
+    "id": "sn_00024",
+    "startup": {
+      "name": "Eduly",
+      "pitch": "Eduly is building a ev charging network app for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Data science, DevOps",
+    "seeking": [
+      {
+        "role": "Renewable energy",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduly-24",
+      "website": "https://eduly-24.example"
+    },
+    "updated": 1788333633
+  },
+  {
+    "id": "sn_00025",
+    "startup": {
+      "name": "MediMind",
+      "pitch": "MediMind is building a micro loans platform for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      },
+      {
+        "role": "Investor relations",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medimind-25",
+      "website": "https://medimind-25.example"
+    },
+    "updated": 1791539752
+  },
+  {
+    "id": "sn_00026",
+    "startup": {
+      "name": "HelioNest",
+      "pitch": "HelioNest is building a smart hotel concierge for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Web Dev, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/helionest-26",
+      "website": "https://helionest-26.example"
+    },
+    "updated": 1794578068
+  },
+  {
+    "id": "sn_00027",
+    "startup": {
+      "name": "KymaWave",
+      "pitch": "KymaWave is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Content writing",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymawave-27",
+      "website": "https://kymawave-27.example"
+    },
+    "updated": 1791402450
+  },
+  {
+    "id": "sn_00028",
+    "startup": {
+      "name": "GreenLab",
+      "pitch": "GreenLab is building a micro loans platform for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science, Backend",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenlab-28",
+      "website": "https://greenlab-28.example"
+    },
+    "updated": 1789114337
+  },
+  {
+    "id": "sn_00029",
+    "startup": {
+      "name": "CargoMind",
+      "pitch": "CargoMind is building a solar sharing marketplace for households and businesses. We are running a pilot with a municipality.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "DevOps, Backend, Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Renewable energy",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargomind-29",
+      "website": "https://cargomind-29.example"
+    },
+    "updated": 1796763062
+  },
+  {
+    "id": "sn_00030",
+    "startup": {
+      "name": "MediBit",
+      "pitch": "MediBit is building a language exchange app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "pre-seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev, Backend, ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medibit-30",
+      "website": "https://medibit-30.example"
+    },
+    "updated": 1795805444
+  },
+  {
+    "id": "sn_00031",
+    "startup": {
+      "name": "EduBit",
+      "pitch": "EduBit is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edubit-31",
+      "website": "https://edubit-31.example"
+    },
+    "updated": 1788911063
+  },
+  {
+    "id": "sn_00032",
+    "startup": {
+      "name": "EduHub",
+      "pitch": "EduHub is building a micro loans platform for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "pre-seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduhub-32",
+      "website": "https://eduhub-32.example"
+    },
+    "updated": 1792143152
+  },
+  {
+    "id": "sn_00033",
+    "startup": {
+      "name": "EduNest",
+      "pitch": "EduNest is building a solar sharing marketplace for households and businesses. We are running a pilot with a municipality.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Backend, DevOps, Data science",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      },
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edunest-33",
+      "website": "https://edunest-33.example"
+    },
+    "updated": 1791581387
+  },
+  {
+    "id": "sn_00034",
+    "startup": {
+      "name": "SeaBit",
+      "pitch": "SeaBit is building a route optimisation software for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "ML, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seabit-34",
+      "website": "https://seabit-34.example"
+    },
+    "updated": 1788420293
+  },
+  {
+    "id": "sn_00035",
+    "startup": {
+      "name": "Greenly",
+      "pitch": "Greenly is building a language exchange app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenly-35",
+      "website": "https://greenly-35.example"
+    },
+    "updated": 1795228439
+  },
+  {
+    "id": "sn_00036",
+    "startup": {
+      "name": "KymaGo",
+      "pitch": "KymaGo is building a subscription box service for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Volos",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Web Dev, Analytics, Growth marketing",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "cofounder"
+      },
+      {
+        "role": "Photography",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "subscription box service"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymago-36",
+      "website": "https://kymago-36.example"
+    },
+    "updated": 1795363185
+  },
+  {
+    "id": "sn_00037",
+    "startup": {
+      "name": "OliveWave",
+      "pitch": "OliveWave is building a social shopping app for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Photography",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivewave-37",
+      "website": "https://olivewave-37.example"
+    },
+    "updated": 1789289663
+  },
+  {
+    "id": "sn_00038",
+    "startup": {
+      "name": "OliveBit",
+      "pitch": "OliveBit is building a farm to table marketplace for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "idea",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Backend, Data science, ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivebit-38",
+      "website": "https://olivebit-38.example"
+    },
+    "updated": 1796418371
+  },
+  {
+    "id": "sn_00039",
+    "startup": {
+      "name": "OliveMind",
+      "pitch": "OliveMind is building a social shopping app for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "pre-seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Web Dev, Analytics",
+    "seeking": [
+      {
+        "role": "Branding",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivemind-39",
+      "website": "https://olivemind-39.example"
+    },
+    "updated": 1795113907
+  },
+  {
+    "id": "sn_00040",
+    "startup": {
+      "name": "MediLab",
+      "pitch": "MediLab is building a appointment booking platform for clinics and patients. Privacy and security are central to our design.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medilab-40",
+      "website": "https://medilab-40.example"
+    },
+    "updated": 1796186287
+  },
+  {
+    "id": "sn_00041",
+    "startup": {
+      "name": "CargoLoop",
+      "pitch": "CargoLoop is building a solar sharing marketplace for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Backend, DevOps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargoloop-41",
+      "website": "https://cargoloop-41.example"
+    },
+    "updated": 1797043208
+  },
+  {
+    "id": "sn_00042",
+    "startup": {
+      "name": "MyrtoBit",
+      "pitch": "MyrtoBit is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Backend, Web Dev, ML",
+    "seeking": [
+      {
+        "role": "Videography",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Content writing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtobit-42",
+      "website": "https://myrtobit-42.example"
+    },
+    "updated": 1795184229
+  },
+  {
+    "id": "sn_00043",
+    "startup": {
+      "name": "KymaFlow",
+      "pitch": "KymaFlow is building a smart hotel concierge for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Translation (EN-EL)",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymaflow-43",
+      "website": "https://kymaflow-43.example"
+    },
+    "updated": 1793117894
+  },
+  {
+    "id": "sn_00044",
+    "startup": {
+      "name": "OliveLoop",
+      "pitch": "OliveLoop is building a farm to table marketplace for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/oliveloop-44",
+      "website": "https://oliveloop-44.example"
+    },
+    "updated": 1796711154
+  },
+  {
+    "id": "sn_00045",
+    "startup": {
+      "name": "KymaLoop",
+      "pitch": "KymaLoop is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymaloop-45",
+      "website": "https://kymaloop-45.example"
+    },
+    "updated": 1790144856
+  },
+  {
+    "id": "sn_00046",
+    "startup": {
+      "name": "MyrtoHub",
+      "pitch": "MyrtoHub is building a appointment booking platform for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtohub-46",
+      "website": "https://myrtohub-46.example"
+    },
+    "updated": 1790928081
+  },
+  {
+    "id": "sn_00047",
+    "startup": {
+      "name": "AuraGo",
+      "pitch": "AuraGo is building a adaptive learning platform for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Backend, Web Dev, ML",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "partner"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Videography",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurago-47",
+      "website": "https://aurago-47.example"
+    },
+    "updated": 1791206141
+  },
+  {
+    "id": "sn_00048",
+    "startup": {
+      "name": "EduFlow",
+      "pitch": "EduFlow is building a adaptive learning platform for students and tutors. Hundreds of students already use our beta.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      },
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduflow-48",
+      "website": "https://eduflow-48.example"
+    },
+    "updated": 1794552446
+  },
+  {
+    "id": "sn_00049",
+    "startup": {
+      "name": "AuraMind",
+      "pitch": "AuraMind is building a island transfer app for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Volos",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Web Dev, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "island transfer app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auramind-49",
+      "website": "https://auramind-49.example"
+    },
+    "updated": 1791921314
+  },
+  {
+    "id": "sn_00050",
+    "startup": {
+      "name": "EduMind",
+      "pitch": "EduMind is building a adaptive learning platform for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edumind-50",
+      "website": "https://edumind-50.example"
+    },
+    "updated": 1792119961
+  },
+  {
+    "id": "sn_00051",
+    "startup": {
+      "name": "Eduly",
+      "pitch": "Eduly is building a invoicing tool for freelancers for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "pre-seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Security, Backend, Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduly-51",
+      "website": "https://eduly-51.example"
+    },
+    "updated": 1789328369
+  },
+  {
+    "id": "sn_00052",
+    "startup": {
+      "name": "AuraWave",
+      "pitch": "AuraWave is building a nutrition tracking app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "nutrition tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurawave-52",
+      "website": "https://aurawave-52.example"
+    },
+    "updated": 1794739846
+  },
+  {
+    "id": "sn_00053",
+    "startup": {
+      "name": "OliveNest",
+      "pitch": "OliveNest is building a adaptive learning platform for students and tutors. We work with teachers to create the content.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivenest-53",
+      "website": "https://olivenest-53.example"
+    },
+    "updated": 1788443797
+  },
+  {
+    "id": "sn_00054",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-54",
+      "website": "https://heliolab-54.example"
+    },
+    "updated": 1794524804
+  },
+  {
+    "id": "sn_00055",
+    "startup": {
+      "name": "Greenly",
+      "pitch": "Greenly is building a ev charging network app for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "DevOps, Backend, Data science",
+    "seeking": [
+      {
+        "role": "Renewable energy",
+        "type": "freelancer"
+      },
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenly-55",
+      "website": "https://greenly-55.example"
+    },
+    "updated": 1793778592
+  },
+  {
+    "id": "sn_00056",
+    "startup": {
+      "name": "SeaFlow",
+      "pitch": "SeaFlow is building a crop monitoring app for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "idea",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "Food production",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "crop monitoring app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seaflow-56",
+      "website": "https://seaflow-56.example"
+    },
+    "updated": 1791449834
+  },
+  {
+    "id": "sn_00057",
+    "startup": {
+      "name": "MyrtoFlow",
+      "pitch": "MyrtoFlow is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Web Dev, ML, Backend",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtoflow-57",
+      "website": "https://myrtoflow-57.example"
+    },
+    "updated": 1791534908
+  },
+  {
+    "id": "sn_00058",
+    "startup": {
+      "name": "PayGo",
+      "pitch": "PayGo is building a nutrition tracking app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "nutrition tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paygo-58",
+      "website": "https://paygo-58.example"
+    },
+    "updated": 1794557847
+  },
+  {
+    "id": "sn_00059",
+    "startup": {
+      "name": "CargoNest",
+      "pitch": "CargoNest is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargonest-59",
+      "website": "https://cargonest-59.example"
+    },
+    "updated": 1790784336
+  },
+  {
+    "id": "sn_00060",
+    "startup": {
+      "name": "GreenWave",
+      "pitch": "GreenWave is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "pre-seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "ML, Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "Videography",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenwave-60",
+      "website": "https://greenwave-60.example"
+    },
+    "updated": 1790816645
+  },
+  {
+    "id": "sn_00061",
+    "startup": {
+      "name": "PayNest",
+      "pitch": "PayNest is building a nutrition tracking app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Data science, Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      },
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "nutrition tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paynest-61",
+      "website": "https://paynest-61.example"
+    },
+    "updated": 1794677109
+  },
+  {
+    "id": "sn_00062",
+    "startup": {
+      "name": "AuraMind",
+      "pitch": "AuraMind is building a farm to table marketplace for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Data science, Mobile apps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      },
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auramind-62",
+      "website": "https://auramind-62.example"
+    },
+    "updated": 1794284325
+  },
+  {
+    "id": "sn_00063",
+    "startup": {
+      "name": "OliveGo",
+      "pitch": "OliveGo is building a marketplace for Greek makers for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "idea",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Analytics, Growth marketing",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "partner"
+      },
+      {
+        "role": "Branding",
+        "type": "freelancer"
+      },
+      {
+        "role": "Photography",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivego-63",
+      "website": "https://olivego-63.example"
+    },
+    "updated": 1794669084
+  },
+  {
+    "id": "sn_00064",
+    "startup": {
+      "name": "EduMind",
+      "pitch": "EduMind is building a smart hotel concierge for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps, Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "cofounder"
+      },
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edumind-64",
+      "website": "https://edumind-64.example"
+    },
+    "updated": 1789711848
+  },
+  {
+    "id": "sn_00065",
+    "startup": {
+      "name": "KymaBit",
+      "pitch": "KymaBit is building a marketplace for Greek makers for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "pre-seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Web Dev, Analytics, Growth marketing",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymabit-65",
+      "website": "https://kymabit-65.example"
+    },
+    "updated": 1795230985
+  },
+  {
+    "id": "sn_00066",
+    "startup": {
+      "name": "KymaMind",
+      "pitch": "KymaMind is building a appointment booking platform for clinics and patients. Privacy and security are central to our design.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Data science, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymamind-66",
+      "website": "https://kymamind-66.example"
+    },
+    "updated": 1791787189
+  },
+  {
+    "id": "sn_00067",
+    "startup": {
+      "name": "Eduly",
+      "pitch": "Eduly is building a island transfer app for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Web Dev, Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "cofounder"
+      },
+      {
+        "role": "Investor relations",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "island transfer app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduly-67",
+      "website": "https://eduly-67.example"
+    },
+    "updated": 1794558033
+  },
+  {
+    "id": "sn_00068",
+    "startup": {
+      "name": "GreenNest",
+      "pitch": "GreenNest is building a farm to table marketplace for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps, ML",
+    "seeking": [
+      {
+        "role": "Food production",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greennest-68",
+      "website": "https://greennest-68.example"
+    },
+    "updated": 1796984119
+  },
+  {
+    "id": "sn_00069",
+    "startup": {
+      "name": "EduWave",
+      "pitch": "EduWave is building a marketplace for Greek makers for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "pre-seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Web Dev, Analytics, Growth marketing",
+    "seeking": [
+      {
+        "role": "Branding",
+        "type": "freelancer"
+      },
+      {
+        "role": "Supply chain",
+        "type": "freelancer"
+      },
+      {
+        "role": "Logistics",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduwave-69",
+      "website": "https://eduwave-69.example"
+    },
+    "updated": 1794906039
+  },
+  {
+    "id": "sn_00070",
+    "startup": {
+      "name": "AgroWave",
+      "pitch": "AgroWave is building a marketplace for Greek makers for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "idea",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Growth marketing, Web Dev, Analytics",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      },
+      {
+        "role": "Photography",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agrowave-70",
+      "website": "https://agrowave-70.example"
+    },
+    "updated": 1796193323
+  },
+  {
+    "id": "sn_00071",
+    "startup": {
+      "name": "HelioMind",
+      "pitch": "HelioMind is building a social shopping app for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "idea",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Growth marketing",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "cofounder"
+      },
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      },
+      {
+        "role": "Photography",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliomind-71",
+      "website": "https://heliomind-71.example"
+    },
+    "updated": 1789906167
+  },
+  {
+    "id": "sn_00072",
+    "startup": {
+      "name": "SeaHub",
+      "pitch": "SeaHub is building a adaptive learning platform for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "partner"
+      },
+      {
+        "role": "Videography",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seahub-72",
+      "website": "https://seahub-72.example"
+    },
+    "updated": 1797291702
+  },
+  {
+    "id": "sn_00073",
+    "startup": {
+      "name": "GreenLoop",
+      "pitch": "GreenLoop is building a local experiences booking platform for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Mobile apps, Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "cofounder"
+      },
+      {
+        "role": "Translation (EN-EL)",
+        "type": "freelancer"
+      },
+      {
+        "role": "Hospitality",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenloop-73",
+      "website": "https://greenloop-73.example"
+    },
+    "updated": 1796211826
+  },
+  {
+    "id": "sn_00074",
+    "startup": {
+      "name": "EduLab",
+      "pitch": "EduLab is building a local experiences booking platform for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      },
+      {
+        "role": "Hospitality",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edulab-74",
+      "website": "https://edulab-74.example"
+    },
+    "updated": 1793102575
+  },
+  {
+    "id": "sn_00075",
+    "startup": {
+      "name": "PayWave",
+      "pitch": "PayWave is building a language exchange app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paywave-75",
+      "website": "https://paywave-75.example"
+    },
+    "updated": 1797206727
+  },
+  {
+    "id": "sn_00076",
+    "startup": {
+      "name": "CargoLoop",
+      "pitch": "CargoLoop is building a invoicing tool for freelancers for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Security, Data science, Backend",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargoloop-76",
+      "website": "https://cargoloop-76.example"
+    },
+    "updated": 1790648476
+  },
+  {
+    "id": "sn_00077",
+    "startup": {
+      "name": "EduMind",
+      "pitch": "EduMind is building a social shopping app for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Analytics, Web Dev, Growth marketing",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "partner"
+      },
+      {
+        "role": "Photography",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edumind-77",
+      "website": "https://edumind-77.example"
+    },
+    "updated": 1793111276
+  },
+  {
+    "id": "sn_00078",
+    "startup": {
+      "name": "AuraLoop",
+      "pitch": "AuraLoop is building a subscription box service for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "pre-seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Analytics, Growth marketing, Web Dev",
+    "seeking": [
+      {
+        "role": "Photography",
+        "type": "cofounder"
+      },
+      {
+        "role": "Branding",
+        "type": "cofounder"
+      },
+      {
+        "role": "Supply chain",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "subscription box service"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auraloop-78",
+      "website": "https://auraloop-78.example"
+    },
+    "updated": 1788582614
+  },
+  {
+    "id": "sn_00079",
+    "startup": {
+      "name": "SeaLab",
+      "pitch": "SeaLab is building a invoicing tool for freelancers for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Backend, Data science",
+    "seeking": [
+      {
+        "role": "Bookkeeping",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/sealab-79",
+      "website": "https://sealab-79.example"
+    },
+    "updated": 1789128838
+  },
+  {
+    "id": "sn_00080",
+    "startup": {
+      "name": "MyrtoHub",
+      "pitch": "MyrtoHub is building a ev charging network app for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Data science, Backend, DevOps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "Renewable energy",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtohub-80",
+      "website": "https://myrtohub-80.example"
+    },
+    "updated": 1788374018
+  },
+  {
+    "id": "sn_00081",
+    "startup": {
+      "name": "SeaBit",
+      "pitch": "SeaBit is building a energy monitoring platform for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "DevOps, Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "energy monitoring platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seabit-81",
+      "website": "https://seabit-81.example"
+    },
+    "updated": 1796868367
+  },
+  {
+    "id": "sn_00082",
+    "startup": {
+      "name": "AuraBit",
+      "pitch": "AuraBit is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurabit-82",
+      "website": "https://aurabit-82.example"
+    },
+    "updated": 1789724225
+  },
+  {
+    "id": "sn_00083",
+    "startup": {
+      "name": "MyrtoLab",
+      "pitch": "MyrtoLab is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Web Dev, ML, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Videography",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtolab-83",
+      "website": "https://myrtolab-83.example"
+    },
+    "updated": 1796772960
+  },
+  {
+    "id": "sn_00084",
+    "startup": {
+      "name": "Kymaly",
+      "pitch": "Kymaly is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymaly-84",
+      "website": "https://kymaly-84.example"
+    },
+    "updated": 1797238739
+  },
+  {
+    "id": "sn_00085",
+    "startup": {
+      "name": "EduHub",
+      "pitch": "EduHub is building a crop monitoring app for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Data science, Backend, ML",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "crop monitoring app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduhub-85",
+      "website": "https://eduhub-85.example"
+    },
+    "updated": 1791239651
+  },
+  {
+    "id": "sn_00086",
+    "startup": {
+      "name": "GreenMind",
+      "pitch": "GreenMind is building a micro loans platform for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenmind-86",
+      "website": "https://greenmind-86.example"
+    },
+    "updated": 1796712559
+  },
+  {
+    "id": "sn_00087",
+    "startup": {
+      "name": "GreenFlow",
+      "pitch": "GreenFlow is building a ev charging network app for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenflow-87",
+      "website": "https://greenflow-87.example"
+    },
+    "updated": 1793470995
+  },
+  {
+    "id": "sn_00088",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-88",
+      "website": "https://heliolab-88.example"
+    },
+    "updated": 1791831473
+  },
+  {
+    "id": "sn_00089",
+    "startup": {
+      "name": "MediBit",
+      "pitch": "MediBit is building a last mile delivery platform for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "Logistics",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medibit-89",
+      "website": "https://medibit-89.example"
+    },
+    "updated": 1794932682
+  },
+  {
+    "id": "sn_00090",
+    "startup": {
+      "name": "SeaWave",
+      "pitch": "SeaWave is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seawave-90",
+      "website": "https://seawave-90.example"
+    },
+    "updated": 1796801128
+  },
+  {
+    "id": "sn_00091",
+    "startup": {
+      "name": "OliveWave",
+      "pitch": "OliveWave is building a smart hotel concierge for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Translation (EN-EL)",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivewave-91",
+      "website": "https://olivewave-91.example"
+    },
+    "updated": 1795045457
+  },
+  {
+    "id": "sn_00092",
+    "startup": {
+      "name": "CargoHub",
+      "pitch": "CargoHub is building a expense tracking app for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Security, Backend, Data science",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "expense tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargohub-92",
+      "website": "https://cargohub-92.example"
+    },
+    "updated": 1791169083
+  },
+  {
+    "id": "sn_00093",
+    "startup": {
+      "name": "AuraGo",
+      "pitch": "AuraGo is building a ev charging network app for households and businesses. We are running a pilot with a municipality.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Data science, Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      },
+      {
+        "role": "Renewable energy",
+        "type": "partner"
+      },
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurago-93",
+      "website": "https://aurago-93.example"
+    },
+    "updated": 1791251981
+  },
+  {
+    "id": "sn_00094",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a solar sharing marketplace for households and businesses. We are running a pilot with a municipality.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "DevOps, Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-94",
+      "website": "https://heliolab-94.example"
+    },
+    "updated": 1789107721
+  },
+  {
+    "id": "sn_00095",
+    "startup": {
+      "name": "PayWave",
+      "pitch": "PayWave is building a local experiences booking platform for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Kavala",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "freelancer"
+      },
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paywave-95",
+      "website": "https://paywave-95.example"
+    },
+    "updated": 1793340995
+  },
+  {
+    "id": "sn_00096",
+    "startup": {
+      "name": "KymaMind",
+      "pitch": "KymaMind is building a subscription box service for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Web Dev, Analytics",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "partner"
+      },
+      {
+        "role": "Branding",
+        "type": "partner"
+      },
+      {
+        "role": "Photography",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "subscription box service"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymamind-96",
+      "website": "https://kymamind-96.example"
+    },
+    "updated": 1788400226
+  },
+  {
+    "id": "sn_00097",
+    "startup": {
+      "name": "AuraGo",
+      "pitch": "AuraGo is building a exam preparation app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Chios",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Videography",
+        "type": "cofounder"
+      },
+      {
+        "role": "Content writing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurago-97",
+      "website": "https://aurago-97.example"
+    },
+    "updated": 1794009956
+  },
+  {
+    "id": "sn_00098",
+    "startup": {
+      "name": "PayMind",
+      "pitch": "PayMind is building a farm to table marketplace for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend, Data science, Mobile apps",
+    "seeking": [
+      {
+        "role": "Food production",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paymind-98",
+      "website": "https://paymind-98.example"
+    },
+    "updated": 1794148048
+  },
+  {
+    "id": "sn_00099",
+    "startup": {
+      "name": "AuraGo",
+      "pitch": "AuraGo is building a adaptive learning platform for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurago-99",
+      "website": "https://aurago-99.example"
+    },
+    "updated": 1794824672
+  },
+  {
+    "id": "sn_00100",
+    "startup": {
+      "name": "EduMind",
+      "pitch": "EduMind is building a solar sharing marketplace for households and businesses. We are running a pilot with a municipality.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "DevOps, Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edumind-100",
+      "website": "https://edumind-100.example"
+    },
+    "updated": 1793226293
+  },
+  {
+    "id": "sn_00101",
+    "startup": {
+      "name": "AuraNest",
+      "pitch": "AuraNest is building a route optimisation software for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auranest-101",
+      "website": "https://auranest-101.example"
+    },
+    "updated": 1790298534
+  },
+  {
+    "id": "sn_00102",
+    "startup": {
+      "name": "EduBit",
+      "pitch": "EduBit is building a route optimisation software for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edubit-102",
+      "website": "https://edubit-102.example"
+    },
+    "updated": 1795578818
+  },
+  {
+    "id": "sn_00103",
+    "startup": {
+      "name": "HelioLoop",
+      "pitch": "HelioLoop is building a smart irrigation sensors for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "idea",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "ML, Mobile apps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "Food production",
+        "type": "partner"
+      },
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/helioloop-103",
+      "website": "https://helioloop-103.example"
+    },
+    "updated": 1793777640
+  },
+  {
+    "id": "sn_00104",
+    "startup": {
+      "name": "Olively",
+      "pitch": "Olively is building a appointment booking platform for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Mobile apps, Data science, Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olively-104",
+      "website": "https://olively-104.example"
+    },
+    "updated": 1794744595
+  },
+  {
+    "id": "sn_00105",
+    "startup": {
+      "name": "PayFlow",
+      "pitch": "PayFlow is building a last mile delivery platform for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/payflow-105",
+      "website": "https://payflow-105.example"
+    },
+    "updated": 1792955722
+  },
+  {
+    "id": "sn_00106",
+    "startup": {
+      "name": "KymaHub",
+      "pitch": "KymaHub is building a social shopping app for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "idea",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymahub-106",
+      "website": "https://kymahub-106.example"
+    },
+    "updated": 1792370717
+  },
+  {
+    "id": "sn_00107",
+    "startup": {
+      "name": "Payly",
+      "pitch": "Payly is building a exam preparation app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "ML, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Videography",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/payly-107",
+      "website": "https://payly-107.example"
+    },
+    "updated": 1792815435
+  },
+  {
+    "id": "sn_00108",
+    "startup": {
+      "name": "MediHub",
+      "pitch": "MediHub is building a subscription box service for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "pre-seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Growth marketing, Web Dev, Analytics",
+    "seeking": [
+      {
+        "role": "Photography",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "subscription box service"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medihub-108",
+      "website": "https://medihub-108.example"
+    },
+    "updated": 1796774893
+  },
+  {
+    "id": "sn_00109",
+    "startup": {
+      "name": "EduFlow",
+      "pitch": "EduFlow is building a farm to table marketplace for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science, ML",
+    "seeking": [
+      {
+        "role": "Food production",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduflow-109",
+      "website": "https://eduflow-109.example"
+    },
+    "updated": 1788229791
+  },
+  {
+    "id": "sn_00110",
+    "startup": {
+      "name": "SeaWave",
+      "pitch": "SeaWave is building a farm to table marketplace for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seawave-110",
+      "website": "https://seawave-110.example"
+    },
+    "updated": 1789846297
+  },
+  {
+    "id": "sn_00111",
+    "startup": {
+      "name": "KymaLab",
+      "pitch": "KymaLab is building a local experiences booking platform for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "partner"
+      },
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymalab-111",
+      "website": "https://kymalab-111.example"
+    },
+    "updated": 1789684296
+  },
+  {
+    "id": "sn_00112",
+    "startup": {
+      "name": "HelioGo",
+      "pitch": "HelioGo is building a expense tracking app for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Security",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      },
+      {
+        "role": "Bookkeeping",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "expense tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliogo-112",
+      "website": "https://heliogo-112.example"
+    },
+    "updated": 1793973673
+  },
+  {
+    "id": "sn_00113",
+    "startup": {
+      "name": "PayGo",
+      "pitch": "PayGo is building a social shopping app for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "idea",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev, Growth marketing, Analytics",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "partner"
+      },
+      {
+        "role": "Branding",
+        "type": "freelancer"
+      },
+      {
+        "role": "Supply chain",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paygo-113",
+      "website": "https://paygo-113.example"
+    },
+    "updated": 1790190930
+  },
+  {
+    "id": "sn_00114",
+    "startup": {
+      "name": "GreenBit",
+      "pitch": "GreenBit is building a island transfer app for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "island transfer app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenbit-114",
+      "website": "https://greenbit-114.example"
+    },
+    "updated": 1797154161
+  },
+  {
+    "id": "sn_00115",
+    "startup": {
+      "name": "GreenLoop",
+      "pitch": "GreenLoop is building a smart irrigation sensors for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Mobile apps, ML",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenloop-115",
+      "website": "https://greenloop-115.example"
+    },
+    "updated": 1791875007
+  },
+  {
+    "id": "sn_00116",
+    "startup": {
+      "name": "AuraMind",
+      "pitch": "AuraMind is building a language exchange app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "pre-seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Web Dev, Backend, ML",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auramind-116",
+      "website": "https://auramind-116.example"
+    },
+    "updated": 1788986050
+  },
+  {
+    "id": "sn_00117",
+    "startup": {
+      "name": "KymaGo",
+      "pitch": "KymaGo is building a solar sharing marketplace for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Data science, Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymago-117",
+      "website": "https://kymago-117.example"
+    },
+    "updated": 1794413440
+  },
+  {
+    "id": "sn_00118",
+    "startup": {
+      "name": "MyrtoHub",
+      "pitch": "MyrtoHub is building a smart irrigation sensors for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Data science, ML, Backend",
+    "seeking": [
+      {
+        "role": "Food production",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtohub-118",
+      "website": "https://myrtohub-118.example"
+    },
+    "updated": 1792515552
+  },
+  {
+    "id": "sn_00119",
+    "startup": {
+      "name": "KymaBit",
+      "pitch": "KymaBit is building a remote physiotherapy app for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymabit-119",
+      "website": "https://kymabit-119.example"
+    },
+    "updated": 1794855575
+  },
+  {
+    "id": "sn_00120",
+    "startup": {
+      "name": "AgroNest",
+      "pitch": "AgroNest is building a appointment booking platform for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agronest-120",
+      "website": "https://agronest-120.example"
+    },
+    "updated": 1796450332
+  },
+  {
+    "id": "sn_00121",
+    "startup": {
+      "name": "GreenMind",
+      "pitch": "GreenMind is building a social shopping app for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Growth marketing, Web Dev",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenmind-121",
+      "website": "https://greenmind-121.example"
+    },
+    "updated": 1795854838
+  },
+  {
+    "id": "sn_00122",
+    "startup": {
+      "name": "OliveNest",
+      "pitch": "OliveNest is building a appointment booking platform for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science, Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivenest-122",
+      "website": "https://olivenest-122.example"
+    },
+    "updated": 1788954636
+  },
+  {
+    "id": "sn_00123",
+    "startup": {
+      "name": "CargoMind",
+      "pitch": "CargoMind is building a appointment booking platform for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Data science, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargomind-123",
+      "website": "https://cargomind-123.example"
+    },
+    "updated": 1795675356
+  },
+  {
+    "id": "sn_00124",
+    "startup": {
+      "name": "PayMind",
+      "pitch": "PayMind is building a local experiences booking platform for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Mobile apps, Web Dev",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paymind-124",
+      "website": "https://paymind-124.example"
+    },
+    "updated": 1793199245
+  },
+  {
+    "id": "sn_00125",
+    "startup": {
+      "name": "OliveFlow",
+      "pitch": "OliveFlow is building a route optimisation software for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Backend, ML, Mobile apps",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/oliveflow-125",
+      "website": "https://oliveflow-125.example"
+    },
+    "updated": 1790106704
+  },
+  {
+    "id": "sn_00126",
+    "startup": {
+      "name": "EduLab",
+      "pitch": "EduLab is building a appointment booking platform for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Backend, Data science, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edulab-126",
+      "website": "https://edulab-126.example"
+    },
+    "updated": 1790755887
+  },
+  {
+    "id": "sn_00127",
+    "startup": {
+      "name": "SeaMind",
+      "pitch": "SeaMind is building a farm to table marketplace for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "pre-seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "ML, Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "Food production",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seamind-127",
+      "website": "https://seamind-127.example"
+    },
+    "updated": 1789502067
+  },
+  {
+    "id": "sn_00128",
+    "startup": {
+      "name": "CargoBit",
+      "pitch": "CargoBit is building a subscription box service for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Analytics",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "subscription box service"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargobit-128",
+      "website": "https://cargobit-128.example"
+    },
+    "updated": 1791272111
+  },
+  {
+    "id": "sn_00129",
+    "startup": {
+      "name": "HelioBit",
+      "pitch": "HelioBit is building a route optimisation software for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "ML, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliobit-129",
+      "website": "https://heliobit-129.example"
+    },
+    "updated": 1796560792
+  },
+  {
+    "id": "sn_00130",
+    "startup": {
+      "name": "Olively",
+      "pitch": "Olively is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Kavala",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "ML, Backend",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olively-130",
+      "website": "https://olively-130.example"
+    },
+    "updated": 1794300836
+  },
+  {
+    "id": "sn_00131",
+    "startup": {
+      "name": "KymaMind",
+      "pitch": "KymaMind is building a remote physiotherapy app for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps, Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymamind-131",
+      "website": "https://kymamind-131.example"
+    },
+    "updated": 1789158070
+  },
+  {
+    "id": "sn_00132",
+    "startup": {
+      "name": "AgroLab",
+      "pitch": "AgroLab is building a smart hotel concierge for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Web Dev, Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Translation (EN-EL)",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agrolab-132",
+      "website": "https://agrolab-132.example"
+    },
+    "updated": 1790591043
+  },
+  {
+    "id": "sn_00133",
+    "startup": {
+      "name": "Agroly",
+      "pitch": "Agroly is building a expense tracking app for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Security",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "expense tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agroly-133",
+      "website": "https://agroly-133.example"
+    },
+    "updated": 1788442417
+  },
+  {
+    "id": "sn_00134",
+    "startup": {
+      "name": "PayMind",
+      "pitch": "PayMind is building a micro loans platform for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paymind-134",
+      "website": "https://paymind-134.example"
+    },
+    "updated": 1796640822
+  },
+  {
+    "id": "sn_00135",
+    "startup": {
+      "name": "KymaGo",
+      "pitch": "KymaGo is building a exam preparation app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "ML, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Videography",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymago-135",
+      "website": "https://kymago-135.example"
+    },
+    "updated": 1789160270
+  },
+  {
+    "id": "sn_00136",
+    "startup": {
+      "name": "OliveHub",
+      "pitch": "OliveHub is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivehub-136",
+      "website": "https://olivehub-136.example"
+    },
+    "updated": 1795338062
+  },
+  {
+    "id": "sn_00137",
+    "startup": {
+      "name": "Helioly",
+      "pitch": "Helioly is building a invoicing tool for freelancers for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Security, Backend, Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      },
+      {
+        "role": "Bookkeeping",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/helioly-137",
+      "website": "https://helioly-137.example"
+    },
+    "updated": 1788404963
+  },
+  {
+    "id": "sn_00138",
+    "startup": {
+      "name": "EduBit",
+      "pitch": "EduBit is building a social shopping app for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "idea",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Growth marketing, Web Dev",
+    "seeking": [
+      {
+        "role": "Photography",
+        "type": "freelancer"
+      },
+      {
+        "role": "Logistics",
+        "type": "partner"
+      },
+      {
+        "role": "Supply chain",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/edubit-138",
+      "website": "https://edubit-138.example"
+    },
+    "updated": 1792958722
+  },
+  {
+    "id": "sn_00139",
+    "startup": {
+      "name": "CargoHub",
+      "pitch": "CargoHub is building a nutrition tracking app for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "nutrition tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargohub-139",
+      "website": "https://cargohub-139.example"
+    },
+    "updated": 1793088195
+  },
+  {
+    "id": "sn_00140",
+    "startup": {
+      "name": "SeaWave",
+      "pitch": "SeaWave is building a solar sharing marketplace for households and businesses. We are running a pilot with a municipality.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "Renewable energy",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seawave-140",
+      "website": "https://seawave-140.example"
+    },
+    "updated": 1797000100
+  },
+  {
+    "id": "sn_00141",
+    "startup": {
+      "name": "AgroMind",
+      "pitch": "AgroMind is building a warehouse management app for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Backend, ML",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      },
+      {
+        "role": "Logistics",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agromind-141",
+      "website": "https://agromind-141.example"
+    },
+    "updated": 1790777671
+  },
+  {
+    "id": "sn_00142",
+    "startup": {
+      "name": "SeaLoop",
+      "pitch": "SeaLoop is building a solar sharing marketplace for households and businesses. We are running a pilot with a municipality.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Data science, Backend, DevOps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/sealoop-142",
+      "website": "https://sealoop-142.example"
+    },
+    "updated": 1794316436
+  },
+  {
+    "id": "sn_00143",
+    "startup": {
+      "name": "AuraMind",
+      "pitch": "AuraMind is building a subscription box service for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Web Dev, Growth marketing",
+    "seeking": [
+      {
+        "role": "Supply chain",
+        "type": "partner"
+      },
+      {
+        "role": "Photography",
+        "type": "partner"
+      },
+      {
+        "role": "Logistics",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "subscription box service"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/auramind-143",
+      "website": "https://auramind-143.example"
+    },
+    "updated": 1794947443
+  },
+  {
+    "id": "sn_00144",
+    "startup": {
+      "name": "OliveNest",
+      "pitch": "OliveNest is building a farm to table marketplace for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "seed",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "farm to table marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivenest-144",
+      "website": "https://olivenest-144.example"
+    },
+    "updated": 1792328144
+  },
+  {
+    "id": "sn_00145",
+    "startup": {
+      "name": "SeaHub",
+      "pitch": "SeaHub is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "ML, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Logistics",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/seahub-145",
+      "website": "https://seahub-145.example"
+    },
+    "updated": 1796080736
+  },
+  {
+    "id": "sn_00146",
+    "startup": {
+      "name": "AgroGo",
+      "pitch": "AgroGo is building a local experiences booking platform for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "freelancer"
+      },
+      {
+        "role": "Hospitality",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agrogo-146",
+      "website": "https://agrogo-146.example"
+    },
+    "updated": 1796210436
+  },
+  {
+    "id": "sn_00147",
+    "startup": {
+      "name": "AuraBit",
+      "pitch": "AuraBit is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurabit-147",
+      "website": "https://aurabit-147.example"
+    },
+    "updated": 1789128070
+  },
+  {
+    "id": "sn_00148",
+    "startup": {
+      "name": "CargoBit",
+      "pitch": "CargoBit is building a expense tracking app for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Rhodes",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "expense tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargobit-148",
+      "website": "https://cargobit-148.example"
+    },
+    "updated": 1789591651
+  },
+  {
+    "id": "sn_00149",
+    "startup": {
+      "name": "PayLoop",
+      "pitch": "PayLoop is building a remote physiotherapy app for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Data science, Backend",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/payloop-149",
+      "website": "https://payloop-149.example"
+    },
+    "updated": 1793202039
+  },
+  {
+    "id": "sn_00150",
+    "startup": {
+      "name": "KymaWave",
+      "pitch": "KymaWave is building a energy monitoring platform for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "DevOps, Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      },
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      },
+      {
+        "role": "Renewable energy",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "energy monitoring platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymawave-150",
+      "website": "https://kymawave-150.example"
+    },
+    "updated": 1790647074
+  },
+  {
+    "id": "sn_00151",
+    "startup": {
+      "name": "KymaFlow",
+      "pitch": "KymaFlow is building a smart hotel concierge for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymaflow-151",
+      "website": "https://kymaflow-151.example"
+    },
+    "updated": 1795759283
+  },
+  {
+    "id": "sn_00152",
+    "startup": {
+      "name": "AgroNest",
+      "pitch": "AgroNest is building a solar sharing marketplace for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "DevOps, Backend, Data science",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      },
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agronest-152",
+      "website": "https://agronest-152.example"
+    },
+    "updated": 1788461905
+  },
+  {
+    "id": "sn_00153",
+    "startup": {
+      "name": "CargoBit",
+      "pitch": "CargoBit is building a smart hotel concierge for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Mobile apps, Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "partner"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      },
+      {
+        "role": "Investor relations",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargobit-153",
+      "website": "https://cargobit-153.example"
+    },
+    "updated": 1793855035
+  },
+  {
+    "id": "sn_00154",
+    "startup": {
+      "name": "MyrtoBit",
+      "pitch": "MyrtoBit is building a local experiences booking platform for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Chania",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Mobile apps, Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtobit-154",
+      "website": "https://myrtobit-154.example"
+    },
+    "updated": 1789962477
+  },
+  {
+    "id": "sn_00155",
+    "startup": {
+      "name": "CargoHub",
+      "pitch": "CargoHub is building a smart hotel concierge for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargohub-155",
+      "website": "https://cargohub-155.example"
+    },
+    "updated": 1794614258
+  },
+  {
+    "id": "sn_00156",
+    "startup": {
+      "name": "PayFlow",
+      "pitch": "PayFlow is building a invoicing tool for freelancers for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Patras",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Bookkeeping",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/payflow-156",
+      "website": "https://payflow-156.example"
+    },
+    "updated": 1792710536
+  },
+  {
+    "id": "sn_00157",
+    "startup": {
+      "name": "PayFlow",
+      "pitch": "PayFlow is building a exam preparation app for students and tutors. We work with teachers to create the content.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/payflow-157",
+      "website": "https://payflow-157.example"
+    },
+    "updated": 1795435333
+  },
+  {
+    "id": "sn_00158",
+    "startup": {
+      "name": "KymaMind",
+      "pitch": "KymaMind is building a social shopping app for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Growth marketing, Web Dev, Analytics",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "social shopping app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/kymamind-158",
+      "website": "https://kymamind-158.example"
+    },
+    "updated": 1790879043
+  },
+  {
+    "id": "sn_00159",
+    "startup": {
+      "name": "MyrtoMind",
+      "pitch": "MyrtoMind is building a marketplace for Greek makers for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Analytics",
+    "seeking": [
+      {
+        "role": "Photography",
+        "type": "cofounder"
+      },
+      {
+        "role": "Supply chain",
+        "type": "cofounder"
+      },
+      {
+        "role": "Branding",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtomind-159",
+      "website": "https://myrtomind-159.example"
+    },
+    "updated": 1788650971
+  },
+  {
+    "id": "sn_00160",
+    "startup": {
+      "name": "HelioBit",
+      "pitch": "HelioBit is building a micro loans platform for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "pre-seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliobit-160",
+      "website": "https://heliobit-160.example"
+    },
+    "updated": 1791941235
+  },
+  {
+    "id": "sn_00161",
+    "startup": {
+      "name": "MediNest",
+      "pitch": "MediNest is building a local experiences booking platform for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Web Dev, Mobile apps",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medinest-161",
+      "website": "https://medinest-161.example"
+    },
+    "updated": 1795923684
+  },
+  {
+    "id": "sn_00162",
+    "startup": {
+      "name": "AuraHub",
+      "pitch": "AuraHub is building a local experiences booking platform for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps, Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "partner"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/aurahub-162",
+      "website": "https://aurahub-162.example"
+    },
+    "updated": 1795162291
+  },
+  {
+    "id": "sn_00163",
+    "startup": {
+      "name": "EduLoop",
+      "pitch": "EduLoop is building a island transfer app for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Kavala",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "partner"
+      },
+      {
+        "role": "Investor relations",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "island transfer app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/eduloop-163",
+      "website": "https://eduloop-163.example"
+    },
+    "updated": 1788748451
+  },
+  {
+    "id": "sn_00164",
+    "startup": {
+      "name": "AgroWave",
+      "pitch": "AgroWave is building a local experiences booking platform for travellers and small hotels. We partner with independent hotels and guides.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Corfu",
+      "country": "GR"
+    },
+    "team_size": 3,
+    "team_strengths": "Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "Hospitality",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agrowave-164",
+      "website": "https://agrowave-164.example"
+    },
+    "updated": 1794342649
+  },
+  {
+    "id": "sn_00165",
+    "startup": {
+      "name": "CargoBit",
+      "pitch": "CargoBit is building a last mile delivery platform for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      },
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargobit-165",
+      "website": "https://cargobit-165.example"
+    },
+    "updated": 1793158684
+  },
+  {
+    "id": "sn_00166",
+    "startup": {
+      "name": "CargoBit",
+      "pitch": "CargoBit is building a language exchange app for students and tutors. We work with teachers to create the content.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Kavala",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Backend, Web Dev",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "partner"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      },
+      {
+        "role": "Videography",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "language exchange app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargobit-166",
+      "website": "https://cargobit-166.example"
+    },
+    "updated": 1790999998
+  },
+  {
+    "id": "sn_00167",
+    "startup": {
+      "name": "AgroGo",
+      "pitch": "AgroGo is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "ML, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agrogo-167",
+      "website": "https://agrogo-167.example"
+    },
+    "updated": 1789299008
+  },
+  {
+    "id": "sn_00168",
+    "startup": {
+      "name": "HelioWave",
+      "pitch": "HelioWave is building a solar sharing marketplace for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "DevOps",
+    "seeking": [
+      {
+        "role": "Renewable energy",
+        "type": "cofounder"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      },
+      {
+        "role": "Contracts",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliowave-168",
+      "website": "https://heliowave-168.example"
+    },
+    "updated": 1791339934
+  },
+  {
+    "id": "sn_00169",
+    "startup": {
+      "name": "PayNest",
+      "pitch": "PayNest is building a exam preparation app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Videography",
+        "type": "partner"
+      },
+      {
+        "role": "Content writing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paynest-169",
+      "website": "https://paynest-169.example"
+    },
+    "updated": 1793615702
+  },
+  {
+    "id": "sn_00170",
+    "startup": {
+      "name": "HelioFlow",
+      "pitch": "HelioFlow is building a energy monitoring platform for households and businesses. We are running a pilot with a municipality.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "DevOps, Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "energy monitoring platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/helioflow-170",
+      "website": "https://helioflow-170.example"
+    },
+    "updated": 1795522337
+  },
+  {
+    "id": "sn_00171",
+    "startup": {
+      "name": "AgroNest",
+      "pitch": "AgroNest is building a marketplace for Greek makers for local makers and online shoppers. We ship handmade products across Europe.",
+      "stage": "pre-seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Growth marketing",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agronest-171",
+      "website": "https://agronest-171.example"
+    },
+    "updated": 1793704848
+  },
+  {
+    "id": "sn_00172",
+    "startup": {
+      "name": "PayNest",
+      "pitch": "PayNest is building a smart hotel concierge for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Backend",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "freelancer"
+      },
+      {
+        "role": "Hospitality",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paynest-172",
+      "website": "https://paynest-172.example"
+    },
+    "updated": 1788493803
+  },
+  {
+    "id": "sn_00173",
+    "startup": {
+      "name": "OliveWave",
+      "pitch": "OliveWave is building a last mile delivery platform for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "ML",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivewave-173",
+      "website": "https://olivewave-173.example"
+    },
+    "updated": 1795847416
+  },
+  {
+    "id": "sn_00174",
+    "startup": {
+      "name": "HelioWave",
+      "pitch": "HelioWave is building a exam preparation app for students and tutors. Hundreds of students already use our beta.",
+      "stage": "seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "exam preparation app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliowave-174",
+      "website": "https://heliowave-174.example"
+    },
+    "updated": 1795530338
+  },
+  {
+    "id": "sn_00175",
+    "startup": {
+      "name": "PayNest",
+      "pitch": "PayNest is building a ev charging network app for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paynest-175",
+      "website": "https://paynest-175.example"
+    },
+    "updated": 1792645407
+  },
+  {
+    "id": "sn_00176",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a smart hotel concierge for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps, Web Dev, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "Hospitality",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "smart hotel concierge"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-176",
+      "website": "https://heliolab-176.example"
+    },
+    "updated": 1795716520
+  },
+  {
+    "id": "sn_00177",
+    "startup": {
+      "name": "OliveLoop",
+      "pitch": "OliveLoop is building a adaptive learning platform for students and tutors. Hundreds of students already use our beta.",
+      "stage": "idea",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "ML, Web Dev",
+    "seeking": [
+      {
+        "role": "Videography",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/oliveloop-177",
+      "website": "https://oliveloop-177.example"
+    },
+    "updated": 1792287198
+  },
+  {
+    "id": "sn_00178",
+    "startup": {
+      "name": "MediLoop",
+      "pitch": "MediLoop is building a ev charging network app for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Volos",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/mediloop-178",
+      "website": "https://mediloop-178.example"
+    },
+    "updated": 1797073208
+  },
+  {
+    "id": "sn_00179",
+    "startup": {
+      "name": "MediBit",
+      "pitch": "MediBit is building a marketplace for Greek makers for local makers and online shoppers. Our community of makers grows every month.",
+      "stage": "seed",
+      "domain": "e-commerce"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Growth marketing",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "marketplace for Greek makers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/medibit-179",
+      "website": "https://medibit-179.example"
+    },
+    "updated": 1791626922
+  },
+  {
+    "id": "sn_00180",
+    "startup": {
+      "name": "AgroLoop",
+      "pitch": "AgroLoop is building a last mile delivery platform for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agroloop-180",
+      "website": "https://agroloop-180.example"
+    },
+    "updated": 1788499099
+  },
+  {
+    "id": "sn_00181",
+    "startup": {
+      "name": "PayGo",
+      "pitch": "PayGo is building a remote physiotherapy app for clinics and patients. We are testing our product with clinics in Athens.",
+      "stage": "pre-seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Mobile apps, Data science",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paygo-181",
+      "website": "https://paygo-181.example"
+    },
+    "updated": 1791778677
+  },
+  {
+    "id": "sn_00182",
+    "startup": {
+      "name": "GreenLab",
+      "pitch": "GreenLab is building a remote physiotherapy app for clinics and patients. Privacy and security are central to our design.",
+      "stage": "idea",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Heraklion",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Mobile apps, Data science, Backend",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "remote physiotherapy app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenlab-182",
+      "website": "https://greenlab-182.example"
+    },
+    "updated": 1794976852
+  },
+  {
+    "id": "sn_00183",
+    "startup": {
+      "name": "OliveNest",
+      "pitch": "OliveNest is building a adaptive learning platform for students and tutors. We work with teachers to create the content.",
+      "stage": "pre-seed",
+      "domain": "edtech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Web Dev",
+    "seeking": [
+      {
+        "role": "Content writing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      },
+      {
+        "role": "Videography",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "adaptive learning platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivenest-183",
+      "website": "https://olivenest-183.example"
+    },
+    "updated": 1792686529
+  },
+  {
+    "id": "sn_00184",
+    "startup": {
+      "name": "OliveMind",
+      "pitch": "OliveMind is building a expense tracking app for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Backend, Data science, Security",
+    "seeking": [
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      },
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "expense tracking app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivemind-184",
+      "website": "https://olivemind-184.example"
+    },
+    "updated": 1793052513
+  },
+  {
+    "id": "sn_00185",
+    "startup": {
+      "name": "AgroMind",
+      "pitch": "AgroMind is building a warehouse management app for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 1,
+    "team_strengths": "Backend, Mobile apps, ML",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/agromind-185",
+      "website": "https://agromind-185.example"
+    },
+    "updated": 1788434454
+  },
+  {
+    "id": "sn_00186",
+    "startup": {
+      "name": "GreenGo",
+      "pitch": "GreenGo is building a invoicing tool for freelancers for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Data science, Security",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "freelancer"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greengo-186",
+      "website": "https://greengo-186.example"
+    },
+    "updated": 1788512569
+  },
+  {
+    "id": "sn_00187",
+    "startup": {
+      "name": "Cargoly",
+      "pitch": "Cargoly is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps, Backend, ML",
+    "seeking": [
+      {
+        "role": "Logistics",
+        "type": "freelancer"
+      },
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargoly-187",
+      "website": "https://cargoly-187.example"
+    },
+    "updated": 1792538240
+  },
+  {
+    "id": "sn_00188",
+    "startup": {
+      "name": "HelioLab",
+      "pitch": "HelioLab is building a ev charging network app for households and businesses. We are running a pilot with a municipality.",
+      "stage": "pre-seed",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Data science, Backend, DevOps",
+    "seeking": [
+      {
+        "role": "Renewable energy",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "cofounder"
+      },
+      {
+        "role": "B2B sales",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "ev charging network app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliolab-188",
+      "website": "https://heliolab-188.example"
+    },
+    "updated": 1790597009
+  },
+  {
+    "id": "sn_00189",
+    "startup": {
+      "name": "PayNest",
+      "pitch": "PayNest is building a solar sharing marketplace for households and businesses. We aim to make renewable energy accessible to everyone.",
+      "stage": "idea",
+      "domain": "cleantech"
+    },
+    "location": {
+      "city": "Thessaloniki",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Data science, DevOps, Backend",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "cofounder"
+      },
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      },
+      {
+        "role": "Renewable energy",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "solar sharing marketplace"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/paynest-189",
+      "website": "https://paynest-189.example"
+    },
+    "updated": 1794073448
+  },
+  {
+    "id": "sn_00190",
+    "startup": {
+      "name": "GreenNest",
+      "pitch": "GreenNest is building a last mile delivery platform for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "pre-seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 8,
+    "team_strengths": "ML, Backend",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "last mile delivery platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greennest-190",
+      "website": "https://greennest-190.example"
+    },
+    "updated": 1790689250
+  },
+  {
+    "id": "sn_00191",
+    "startup": {
+      "name": "Olively",
+      "pitch": "Olively is building a micro loans platform for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "idea",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Data science, Backend",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "micro loans platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olively-191",
+      "website": "https://olively-191.example"
+    },
+    "updated": 1791866913
+  },
+  {
+    "id": "sn_00192",
+    "startup": {
+      "name": "GreenGo",
+      "pitch": "GreenGo is building a invoicing tool for freelancers for freelancers and small businesses. We are preparing for regulatory approval.",
+      "stage": "seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Volos",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Data science",
+    "seeking": [
+      {
+        "role": "Investor relations",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greengo-192",
+      "website": "https://greengo-192.example"
+    },
+    "updated": 1794096486
+  },
+  {
+    "id": "sn_00193",
+    "startup": {
+      "name": "CargoWave",
+      "pitch": "CargoWave is building a invoicing tool for freelancers for freelancers and small businesses. Our product connects to Greek banks through open banking.",
+      "stage": "pre-seed",
+      "domain": "fintech"
+    },
+    "location": {
+      "city": "Piraeus",
+      "country": "GR"
+    },
+    "team_size": 7,
+    "team_strengths": "Security",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      },
+      {
+        "role": "Contracts",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "invoicing tool for freelancers"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargowave-193",
+      "website": "https://cargowave-193.example"
+    },
+    "updated": 1789575022
+  },
+  {
+    "id": "sn_00194",
+    "startup": {
+      "name": "HelioNest",
+      "pitch": "HelioNest is building a appointment booking platform for clinics and patients. Privacy and security are central to our design.",
+      "stage": "seed",
+      "domain": "healthtech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "appointment booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/helionest-194",
+      "website": "https://helionest-194.example"
+    },
+    "updated": 1793631114
+  },
+  {
+    "id": "sn_00195",
+    "startup": {
+      "name": "CargoWave",
+      "pitch": "CargoWave is building a island transfer app for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "pre-seed",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 6,
+    "team_strengths": "Mobile apps, Backend",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "partner"
+      },
+      {
+        "role": "Hospitality",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "island transfer app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/cargowave-195",
+      "website": "https://cargowave-195.example"
+    },
+    "updated": 1795550645
+  },
+  {
+    "id": "sn_00196",
+    "startup": {
+      "name": "MyrtoNest",
+      "pitch": "MyrtoNest is building a local experiences booking platform for travellers and small hotels. Our first users are visitors to the Greek islands.",
+      "stage": "idea",
+      "domain": "traveltech"
+    },
+    "location": {
+      "city": "Larissa",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "Mobile apps",
+    "seeking": [
+      {
+        "role": "Translation (EN-EL)",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "local experiences booking platform"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/myrtonest-196",
+      "website": "https://myrtonest-196.example"
+    },
+    "updated": 1795282642
+  },
+  {
+    "id": "sn_00197",
+    "startup": {
+      "name": "GreenLoop",
+      "pitch": "GreenLoop is building a route optimisation software for couriers and e-shops. We reduce delivery times for small couriers.",
+      "stage": "idea",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Kalamata",
+      "country": "GR"
+    },
+    "team_size": 5,
+    "team_strengths": "ML, Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "UI/UX",
+        "type": "freelancer"
+      },
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "route optimisation software"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenloop-197",
+      "website": "https://greenloop-197.example"
+    },
+    "updated": 1788320672
+  },
+  {
+    "id": "sn_00198",
+    "startup": {
+      "name": "GreenMind",
+      "pitch": "GreenMind is building a smart irrigation sensors for farmers and food producers. Our goal is to reduce water use in agriculture.",
+      "stage": "idea",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Ioannina",
+      "country": "GR"
+    },
+    "team_size": 4,
+    "team_strengths": "Data science, ML, Mobile apps",
+    "seeking": [
+      {
+        "role": "Growth marketing",
+        "type": "partner"
+      },
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "Food production",
+        "type": "cofounder"
+      }
+    ],
+    "products": [
+      "smart irrigation sensors"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/greenmind-198",
+      "website": "https://greenmind-198.example"
+    },
+    "updated": 1790258270
+  },
+  {
+    "id": "sn_00199",
+    "startup": {
+      "name": "OliveGo",
+      "pitch": "OliveGo is building a crop monitoring app for farmers and food producers. We are piloting with cooperatives in the Peloponnese.",
+      "stage": "idea",
+      "domain": "agritech"
+    },
+    "location": {
+      "city": "Athens",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "Backend, Mobile apps",
+    "seeking": [
+      {
+        "role": "Fundraising",
+        "type": "cofounder"
+      },
+      {
+        "role": "Growth marketing",
+        "type": "freelancer"
+      }
+    ],
+    "products": [
+      "crop monitoring app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/olivego-199",
+      "website": "https://olivego-199.example"
+    },
+    "updated": 1789347256
+  },
+  {
+    "id": "sn_00200",
+    "startup": {
+      "name": "HelioGo",
+      "pitch": "HelioGo is building a warehouse management app for couriers and e-shops. Our algorithms were developed at a Greek university.",
+      "stage": "seed",
+      "domain": "logistics tech"
+    },
+    "location": {
+      "city": "Chios",
+      "country": "GR"
+    },
+    "team_size": 2,
+    "team_strengths": "ML, Mobile apps",
+    "seeking": [
+      {
+        "role": "B2B sales",
+        "type": "partner"
+      }
+    ],
+    "products": [
+      "warehouse management app"
+    ],
+    "public_links": {
+      "profile": "https://startupnest.example/s/heliogo-200",
+      "website": "https://heliogo-200.example"
+    },
+    "updated": 1795008145
+  }
+]
