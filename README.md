@@ -69,6 +69,10 @@ npm run api
 | `GET /profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`) και σελιδοποίηση (`page`, `pageSize`) |
 | `GET /profiles/facets` | Τιμές για τα φίλτρα και πλήθος προφίλ σε καθεμία |
 | `GET /profiles/{id}` | Όλα τα στοιχεία ενός προφίλ |
+| `POST /profiles`, `PUT` και `DELETE /profiles/{id}` | Διαχείριση προφίλ που δημιουργήθηκαν στο portal. Όσα ήρθαν από πηγή δεν αλλάζουν (`409`) |
+| `GET /profiles/{id}/similar` | Παρόμοια προφίλ (Spark) |
+| `GET /profiles/{id}/partners` | Πιθανοί συνεργάτες και γιατί ταιριάζουν (Spark) |
+| `GET /clusters` | Ομάδες προφίλ (Spark) |
 | `GET /sources` | Οι πηγές και ο τελευταίος συγχρονισμός τους |
 | `POST /sync/{source}` | Βάζει συγχρονισμό στην ουρά (`mode`: `incremental` ή `full`) |
 | `GET /sync/jobs/{id}` | Η πορεία ενός συγχρονισμού |
