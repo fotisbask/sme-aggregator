@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { startTestApp } from "./setup.ts";
+
+const { db, sourceId, request, stop } = await startTestApp();
+const ids: string[] = [];
+
+const addRun = async (scenario: string, finishedAt: string) => {
+  const { rows } = await db.query(
+    "INSERT INTO ml_runs (scenario, status, finished_at) VALUES ($1, 'succeeded', $2) RETURNING id",
+    [scenario, finishedAt],
+  );
+  return rows[0].id;
+};
+
+before(async () => {
+  for (const name of ["Hotel", "Maria", "Nikos"]) {
+    const { rows } = await db.query(
+      `INSERT INTO profiles (source_id, external_id, profile_url, type, name, content_hash)
+       VALUES ($1, $2, 'http://test/p', 'sme', $2, 'x') RETURNING id`,
+      [sourceId, name],
+    );
+    ids.push(rows[0].id);
+  }
+});
+after(stop);
+
+const names = (items: { name: string }[]) => items.map((item) => item.name);
+
+test("χωρίς αποτελέσματα Spark η λίστα είναι άδεια", async () => {
+  const { status, body } = await request("GET", `/profiles/${ids[0]}/similar`);
+  assert.equal(status, 200);
+  assert.deepEqual(body, []);
+});
+
+test("τα παρόμοια προφίλ έρχονται από το τελευταίο run, με σειρά κατάταξης", async () => {
+  const old = await addRun("similarity", "2999-01-01");
+  const latest = await addRun("similarity", "2999-01-02");
+  await db.query("INSERT INTO similar_profiles VALUES ($1, $2, 1, $3, 0.1)", [old, ids[0], ids[1]]);
+  await db.query("INSERT INTO similar_profiles VALUES ($1, $2, 2, $3, 0.5), ($1, $2, 1, $4, 0.9)", [latest, ...ids]);
+
+  const { body } = await request("GET", `/profiles/${ids[0]}/similar`);
+  assert.deepEqual(names(body), ["Nikos", "Maria"]);
+  assert.equal(body[0].score, 0.9);
+  assert.deepEqual(names((await request("GET", `/profiles/${ids[0]}/similar?limit=1`)).body), ["Nikos"]);
+});
+
+test("οι συνεργάτες εξηγούν γιατί ταιριάζουν", async () => {
+  const run = await addRun("matchmaking", "2999-01-01");
+  await db.query("INSERT INTO potential_partners VALUES ($1, $2, 1, $3, 0.8, '{seo}', '{hospitality}')", [
+    run,
+    ids[0],
+    ids[1],
+  ]);
+  const { body } = await request("GET", `/profiles/${ids[0]}/partners`);
+  assert.deepEqual(names(body), ["Maria"]);
+  assert.deepEqual(body[0].partnerOffers, ["seo"]);
+  assert.deepEqual(body[0].partnerNeeds, ["hospitality"]);
+});
+
+test("η ομάδα φαίνεται στη λίστα ομάδων και στο προφίλ", async () => {
+  const run = await addRun("clustering", "2999-01-01");
+  await db.query("INSERT INTO clusters VALUES ($1, 0, 'Τουρισμός', '{hotel,tours}')", [run]);
+  await db.query("INSERT INTO cluster_assignments VALUES ($1, $2, 0), ($1, $3, 0)", [run, ids[0], ids[1]]);
+
+  assert.deepEqual((await request("GET", "/clusters")).body, [
+    { id: 0, label: "Τουρισμός", topTerms: ["hotel", "tours"], profiles: 2 },
+  ]);
+  assert.deepEqual((await request("GET", `/profiles/${ids[0]}`)).body.cluster, { id: 0, label: "Τουρισμός" });
+  assert.equal((await request("GET", `/profiles/${ids[2]}`)).body.cluster, null);
+});
+
+test("άγνωστο προφίλ δίνει 404", async () => {
+  assert.equal((await request("GET", "/profiles/00000000-0000-4000-8000-000000000000/partners")).status, 404);
+});
