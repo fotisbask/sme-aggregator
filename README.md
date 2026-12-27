@@ -69,5 +69,15 @@ npm run api
 | `GET /profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`) και σελιδοποίηση (`page`, `pageSize`) |
 | `GET /profiles/facets` | Τιμές για τα φίλτρα και πλήθος προφίλ σε καθεμία |
 | `GET /profiles/{id}` | Όλα τα στοιχεία ενός προφίλ |
+| `GET /sources` | Οι πηγές και ο τελευταίος συγχρονισμός τους |
+| `POST /sync/{source}` | Βάζει συγχρονισμό στην ουρά (`mode`: `incremental` ή `full`) |
+| `GET /sync/jobs/{id}` | Η πορεία ενός συγχρονισμού |
+
+Τα `POST /sync` εκτελούνται από τον worker, που τρέχει σε δεύτερο terminal με ενεργό το `.venv`:
+
+```bash
+cd services/pipeline
+python -m pipeline worker
+```
 
 Τερματισμός: `npm run infra:down` (τα δεδομένα διατηρούνται).
