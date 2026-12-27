@@ -1,16 +1,22 @@
 {
   "name": "sme-aggregator",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down",
     "db:migrate": "node --env-file=.env db/migrate.mjs",
-    "test": "node --env-file=.env --test \"db/test/*.test.mjs\""
+    "api": "npm run dev --workspace apps/api",
+    "test": "npm run test:db && npm run test:api",
+    "test:db": "node --env-file=.env --test \"db/test/*.test.mjs\"",
+    "test:api": "npm test --workspace apps/api"
   },
   "dependencies": {
     "pg": "^8.23.1"
