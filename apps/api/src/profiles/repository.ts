@@ -1,7 +1,10 @@
+import { randomUUID } from "node:crypto";
 import type { Database } from "../database.ts";
-import type { Facets, ProfileDetails, ProfileQuery, ProfileSummary } from "./schemas.ts";
+import type { Facets, ProfileDetails, ProfileInput, ProfileQuery, ProfileSummary } from "./schemas.ts";
 
-const SUMMARY_COLUMNS = `
+export const PORTAL_SOURCE = "portal";
+
+export const SUMMARY_COLUMNS = `
   p.id, p.type, p.name, p.description, p.sector, p.region,
   p.skills_offered AS "skillsOffered",
   p.skills_needed AS "skillsNeeded",
@@ -13,6 +16,13 @@ const DETAIL_COLUMNS = `${SUMMARY_COLUMNS},
   p.company_size AS "companySize",
   p.public_contact AS "publicContact",
   p.attributes,
+  (
+    SELECT json_build_object('id', c.cluster_id, 'label', c.label)
+    FROM current_ml_runs r
+    JOIN cluster_assignments a ON a.run_id = r.run_id AND a.profile_id = p.id
+    JOIN clusters c ON c.run_id = a.run_id AND c.cluster_id = a.cluster_id
+    WHERE r.scenario = 'clustering'
+  ) AS cluster,
   p.is_active AS "isActive",
   p.source_updated_at AS "sourceUpdatedAt",
   p.updated_at AS "updatedAt"`;
@@ -83,4 +93,50 @@ export async function countFacets(db: Database) {
   const facets: Facets = { type: [], sector: [], region: [], source: [], skill: [] };
   for (const { facet, value, count } of rows) facets[facet].push({ value, count });
   return facets;
+}
+
+function normalizeList(values: string[] = []) {
+  return [...new Set(values.map((value) => value.trim().toLowerCase()).filter(Boolean))].sort();
+}
+
+function inputValues(input: ProfileInput) {
+  return [
+    input.type,
+    input.name.trim(),
+    input.profileUrl,
+    input.description ?? "",
+    input.sector ?? null,
+    input.region ?? null,
+    normalizeList(input.services),
+    normalizeList(input.skillsOffered),
+    normalizeList(input.skillsNeeded),
+  ];
+}
+
+export async function createProfile(db: Database, input: ProfileInput) {
+  const id = randomUUID();
+  await db.query(
+    `INSERT INTO profiles (
+       id, external_id, source_id, content_hash, source_updated_at,
+       type, name, profile_url, description, sector, region, services, skills_offered, skills_needed
+     )
+     VALUES ($1::uuid, $1::uuid::text, (SELECT id FROM sources WHERE key = $2), '', now(), $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+    [id, PORTAL_SOURCE, ...inputValues(input)],
+  );
+  return id;
+}
+
+export async function updateProfile(db: Database, id: string, input: ProfileInput) {
+  await db.query(
+    `UPDATE profiles SET
+       type = $2, name = $3, profile_url = $4, description = $5, sector = $6, region = $7,
+       services = $8, skills_offered = $9, skills_needed = $10,
+       source_updated_at = now(), updated_at = now()
+     WHERE id = $1`,
+    [id, ...inputValues(input)],
+  );
+}
+
+export async function deleteProfile(db: Database, id: string) {
+  await db.query("DELETE FROM profiles WHERE id = $1", [id]);
 }

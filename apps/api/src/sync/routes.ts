@@ -1,6 +1,7 @@
 import type { FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 import { Type } from "typebox";
 import type { Dependencies } from "../app.ts";
+import { notFound } from "../errors.ts";
 import { ErrorResponse } from "../profiles/schemas.ts";
 import { addSyncJob } from "./queue.ts";
 import { listSources, sourceIsEnabled } from "./repository.ts";
@@ -33,9 +34,7 @@ export const syncRoutes: FastifyPluginAsyncTypebox<Dependencies> = async (app, {
     async (request, reply) => {
       const { source } = request.params;
       const { mode = "incremental" } = request.query;
-      if (!(await sourceIsEnabled(db, source))) {
-        return reply.code(404).send({ statusCode: 404, error: "Not Found", message: "Άγνωστη ή ανενεργή πηγή" });
-      }
+      if (!(await sourceIsEnabled(db, source))) throw notFound("Άγνωστη ή ανενεργή πηγή");
       const job = await addSyncJob(etlQueue, source, mode);
       return reply.code(202).send({ jobId: job.id!, source, mode });
     },
@@ -51,11 +50,9 @@ export const syncRoutes: FastifyPluginAsyncTypebox<Dependencies> = async (app, {
         response: { 200: JobStatus, 404: ErrorResponse },
       },
     },
-    async (request, reply) => {
+    async (request) => {
       const job = await etlQueue.getJob(request.params.id);
-      if (!job) {
-        return reply.code(404).send({ statusCode: 404, error: "Not Found", message: "Η εργασία δεν βρέθηκε" });
-      }
+      if (!job) throw notFound("Η εργασία δεν βρέθηκε");
       const state = await job.getState();
       return {
         jobId: job.id!,

@@ -18,9 +18,9 @@ export async function startTestApp() {
     db,
     etlQueue,
     sourceId: rows[0].id as number,
-    async request(method: "GET" | "POST", url: string) {
-      const response = await app.inject({ method, url });
-      return { status: response.statusCode, body: response.json() };
+    async request(method: "GET" | "POST" | "PUT" | "DELETE", url: string, payload?: object) {
+      const response = await app.inject({ method, url, payload });
+      return { status: response.statusCode, body: response.body ? response.json() : null };
     },
     async stop() {
       await app.close();

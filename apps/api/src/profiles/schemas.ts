@@ -22,6 +22,24 @@ export const ProfileQuery = Type.Object({
 
 export const ProfileParams = Type.Object({ id: Type.String({ format: "uuid" }) });
 
+const ShortText = Type.String({ minLength: 1, maxLength: 200, pattern: "\\S" });
+const InputList = Type.Array(Type.String({ minLength: 1, maxLength: 100 }), { maxItems: 50 });
+
+export const ProfileInput = Type.Object(
+  {
+    type: ProfileType,
+    name: ShortText,
+    profileUrl: Type.String({ pattern: "^https?://", maxLength: 500 }),
+    description: Type.Optional(Type.String({ maxLength: 5000 })),
+    sector: Type.Optional(ShortText),
+    region: Type.Optional(ShortText),
+    services: Type.Optional(InputList),
+    skillsOffered: Type.Optional(InputList),
+    skillsNeeded: Type.Optional(InputList),
+  },
+  { additionalProperties: false },
+);
+
 export const ProfileSummary = Type.Object({
   id: Type.String({ format: "uuid" }),
   type: ProfileType,
@@ -43,6 +61,7 @@ export const ProfileDetails = Type.Object({
   companySize: Type.Union([Type.String(), Type.Null()]),
   publicContact: Type.Record(Type.String(), Type.Unknown()),
   attributes: Type.Record(Type.String(), Type.Unknown()),
+  cluster: Type.Union([Type.Object({ id: Type.Integer(), label: Type.String() }), Type.Null()]),
   isActive: Type.Boolean(),
   sourceUpdatedAt: Type.Union([Timestamp, Type.Null()]),
   updatedAt: Timestamp,
@@ -72,6 +91,7 @@ export const ErrorResponse = Type.Object({
 });
 
 export type ProfileQuery = Static<typeof ProfileQuery>;
+export type ProfileInput = Static<typeof ProfileInput>;
 export type ProfileSummary = Static<typeof ProfileSummary>;
 export type ProfileDetails = Static<typeof ProfileDetails>;
 export type Facets = Static<typeof Facets>;
