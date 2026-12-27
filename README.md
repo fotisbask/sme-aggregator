@@ -32,7 +32,7 @@ flowchart LR
 
 ## Εκτέλεση
 
-Χρειάζονται Docker, Node.js 22+ και Python 3.11+.
+Χρειάζονται Docker, Node.js 22.18+ και Python 3.11+.
 
 ```bash
 cp .env.example .env
@@ -55,5 +55,19 @@ python -m pipeline sync all --mode full
 python -m pipeline sync all --mode incremental
 python -m pytest
 ```
+
+### API
+
+```bash
+npm run api
+```
+
+Τρέχει στο http://127.0.0.1:3000 και η τεκμηρίωση Swagger είναι στο http://127.0.0.1:3000/docs.
+
+| Endpoint | Τι επιστρέφει |
+|---|---|
+| `GET /profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`) και σελιδοποίηση (`page`, `pageSize`) |
+| `GET /profiles/facets` | Τιμές για τα φίλτρα και πλήθος προφίλ σε καθεμία |
+| `GET /profiles/{id}` | Όλα τα στοιχεία ενός προφίλ |
 
 Τερματισμός: `npm run infra:down` (τα δεδομένα διατηρούνται).
