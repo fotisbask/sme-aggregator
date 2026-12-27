@@ -3,8 +3,12 @@ import swaggerUi from "@fastify/swagger-ui";
 import Fastify, { type FastifyServerOptions } from "fastify";
 import type { Database } from "./database.ts";
 import { profileRoutes } from "./profiles/routes.ts";
+import type { EtlQueue } from "./sync/queue.ts";
+import { syncRoutes } from "./sync/routes.ts";
 
-export async function buildApp(db: Database, options: FastifyServerOptions = {}) {
+export type Dependencies = { db: Database; etlQueue: EtlQueue };
+
+export async function buildApp({ db, etlQueue }: Dependencies, options: FastifyServerOptions = {}) {
   const app = Fastify(options);
 
   await app.register(swagger, {
@@ -23,6 +27,7 @@ export async function buildApp(db: Database, options: FastifyServerOptions = {})
     return { status: "ok" };
   });
   await app.register(profileRoutes, { db });
+  await app.register(syncRoutes, { db, etlQueue });
 
   return app;
 }

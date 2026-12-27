@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import pg from "pg";
-import { buildApp } from "../src/app.ts";
+import { startTestApp } from "./setup.ts";
 
-const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
-const app = await buildApp(db);
+const { db, sourceId, request, stop } = await startTestApp();
 const ids: Record<string, string> = {};
 
 const samples = [
@@ -15,31 +13,19 @@ const samples = [
 ];
 
 before(async () => {
-  await db.connect();
-  await db.query("BEGIN");
-  const source = await db.query(
-    "INSERT INTO sources (key, name, url) VALUES ('test-api', 'Test', 'http://test') RETURNING id",
-  );
   for (const s of samples) {
     const { rows } = await db.query(
       `INSERT INTO profiles (source_id, external_id, profile_url, type, name, sector, skills_offered, skills_needed, is_active, content_hash)
        VALUES ($1, $2, 'http://test/p', $3, $4, $5, $6, $7, $8, 'x') RETURNING id`,
-      [source.rows[0].id, s.key, s.type, s.name, s.sector, s.offers, s.needs, s.active],
+      [sourceId, s.key, s.type, s.name, s.sector, s.offers, s.needs, s.active],
     );
     ids[s.key] = rows[0].id;
   }
 });
 
-after(async () => {
-  await db.query("ROLLBACK");
-  await app.close();
-  await db.end();
-});
+after(stop);
 
-const get = async (url: string) => {
-  const response = await app.inject(url);
-  return { status: response.statusCode, body: response.json() };
-};
+const get = (url: string) => request("GET", url);
 const search = async (filters: string) => {
   const { status, body } = await get(`/profiles?source=test-api&${filters}`);
   assert.equal(status, 200);
@@ -92,5 +78,7 @@ test("τα facets μετρούν μόνο ενεργά προφίλ", async () =
 
 test("το Swagger περιγράφει τα endpoints", async () => {
   const { body } = await get("/docs/json");
-  assert.deepEqual(Object.keys(body.paths), ["/profiles", "/profiles/facets", "/profiles/{id}"]);
+  for (const path of ["/profiles", "/profiles/facets", "/profiles/{id}", "/sources", "/sync/{source}"]) {
+    assert.ok(path in body.paths, path);
+  }
 });
