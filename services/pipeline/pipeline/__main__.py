@@ -7,6 +7,7 @@ import psycopg
 from .config import DATABASE_URL
 from .connectors import CONNECTORS, get_connector
 from .sync import MODES, run_sync
+from .worker import run_worker
 
 
 def build_parser():
@@ -18,6 +19,7 @@ def build_parser():
     sync.add_argument("--mode", choices=MODES, default="incremental")
     sync.add_argument("--file", help="read a local CSV export instead of calling the platform (freelancemarket)")
 
+    commands.add_parser("worker", help="wait for sync jobs from the queue and run them")
     commands.add_parser("sources", help="list available connectors")
     return parser
 
@@ -26,6 +28,10 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
+
+    if args.command == "worker":
+        run_worker()
+        return 0
 
     if args.command == "sources":
         for key, connector in CONNECTORS.items():
