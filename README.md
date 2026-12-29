@@ -26,7 +26,7 @@ flowchart LR
 | `db/` | Migrations και tests σχήματος | v0.1 |
 | `docs/` | [ER diagram και σχεδιαστικές επιλογές](docs/er-diagram.md) | v0.1 |
 | `mock-sources/` | Τρεις mock πλατφόρμες με διαφορετικά σχήματα | v0.2 |
-| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), αργότερα Spark jobs (Python) | v0.2, v0.4 |
+| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4 |
 | `apps/api/` | REST API (Fastify, TypeScript) | v0.3 |
 | `apps/web/` | React front-end | v0.5 |
 
@@ -77,11 +77,18 @@ npm run api
 | `POST /sync/{source}` | Βάζει συγχρονισμό στην ουρά (`mode`: `incremental` ή `full`) |
 | `GET /sync/jobs/{id}` | Η πορεία ενός συγχρονισμού |
 
-Τα `POST /sync` εκτελούνται από τον worker, που τρέχει σε δεύτερο terminal με ενεργό το `.venv`:
+### Pipeline και Spark
+
+Ο worker και τα Spark jobs τρέχουν σε Docker, που έχει ήδη Java και PySpark.
 
 ```bash
-cd services/pipeline
-python -m pipeline worker
+npm run pipeline:build   # μία φορά, και όταν αλλάζουν οι βιβλιοθήκες
+npm run worker           # εκτελεί τα POST /sync στο παρασκήνιο
+npm run ml similarity    # υπολογίζει παρόμοια προφίλ
+npm run ml matchmaking   # υπολογίζει πιθανούς συνεργάτες
+npm run test:pipeline
 ```
+
+Η μεθοδολογία και οι μετρήσεις είναι στο [docs/ml.md](docs/ml.md).
 
 Τερματισμός: `npm run infra:down` (τα δεδομένα διατηρούνται).
