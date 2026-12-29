@@ -70,7 +70,7 @@ python -m pytest
 
 | Endpoint | Τι επιστρέφει |
 |---|---|
-| `GET /api/profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`) και σελιδοποίηση (`page`, `pageSize`) |
+| `GET /api/profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`, `cluster`) και σελιδοποίηση (`page`, `pageSize`) |
 | `GET /api/profiles/facets` | Τιμές για τα φίλτρα και πλήθος προφίλ σε καθεμία |
 | `GET /api/profiles/{id}` | Όλα τα στοιχεία ενός προφίλ |
 | `POST /api/profiles`, `PUT` και `DELETE /api/profiles/{id}` | Διαχείριση προφίλ που δημιουργήθηκαν στο portal. Όσα ήρθαν από πηγή δεν αλλάζουν (`409`) |
@@ -92,6 +92,8 @@ npm run pipeline:build   # μία φορά, και όταν αλλάζουν ο�
 npm run worker           # εκτελεί τα POST /api/sync στο παρασκήνιο
 npm run ml similarity    # υπολογίζει παρόμοια προφίλ
 npm run ml matchmaking   # υπολογίζει πιθανούς συνεργάτες
+npm run ml clustering    # χωρίζει τα προφίλ σε ομάδες
+npm run ml all           # και τα τρία με τη σειρά
 npm run test:pipeline
 ```
 
