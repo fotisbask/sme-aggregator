@@ -19,6 +19,10 @@ def build_parser():
     sync.add_argument("--mode", choices=MODES, default="incremental")
     sync.add_argument("--file", help="read a local CSV export instead of calling the platform (freelancemarket)")
 
+    ml = commands.add_parser("ml", help="run a Spark ML scenario and store its results")
+    ml.add_argument("scenario", choices=["similarity", "matchmaking"])
+    ml.add_argument("-k", type=int, default=10, help="results per profile")
+
     commands.add_parser("worker", help="wait for sync jobs from the queue and run them")
     commands.add_parser("sources", help="list available connectors")
     return parser
@@ -27,7 +31,17 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    for name in ("httpx", "py4j"):
+        logging.getLogger(name).setLevel(logging.WARNING)
+
+    if args.command == "ml":
+        from .ml.matchmaking import run_matchmaking
+        from .ml.similarity import run_similarity
+
+        scenarios = {"similarity": run_similarity, "matchmaking": run_matchmaking}
+        metrics = scenarios[args.scenario](args.k)
+        print(args.scenario, " ".join(f"{name}={value}" for name, value in metrics.items()))
+        return 0
 
     if args.command == "worker":
         run_worker()
