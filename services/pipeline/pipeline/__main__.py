@@ -1,5 +1,6 @@
 import argparse
 import logging
+import os
 import sys
 
 import psycopg
@@ -22,6 +23,10 @@ def build_parser():
     ml = commands.add_parser("ml", help="run a Spark ML scenario and store its results")
     ml.add_argument("scenario", choices=["similarity", "matchmaking", "clustering", "all"])
     ml.add_argument("-k", type=int, default=10, help="results per profile (similarity, matchmaking)")
+
+    benchmark = commands.add_parser("benchmark", help="compare exact and approximate search on synthetic profiles")
+    benchmark.add_argument("--size", type=int, default=1_200_000)
+    benchmark.add_argument("--queries", type=int, default=500)
 
     commands.add_parser("worker", help="wait for sync jobs from the queue and run them")
     commands.add_parser("sources", help="list available connectors")
@@ -47,6 +52,19 @@ def main(argv=None):
         for name in scenarios if args.scenario == "all" else [args.scenario]:
             metrics = scenarios[name]()
             print(name, " ".join(f"{key}={value}" for key, value in metrics.items()), flush=True)
+        return 0
+
+    if args.command == "benchmark":
+        os.environ["OPENBLAS_NUM_THREADS"] = "1"
+        from .ml.benchmark import run_benchmark
+
+        metrics = run_benchmark(args.size, args.queries)
+        print(f"{'method':18}{'settings':30}{'recall':>8}{'ms':>9}{'p95':>9}{'speedup':>9}")
+        print(f"{'exact':18}{'':30}{1:8.4f}{metrics['exact']['ms']:9.3f}{metrics['exact']['p95_ms']:9.3f}{1:9.1f}")
+        for row in metrics["methods"]:
+            settings = " ".join(f"{key}={value}" for key, value in row["settings"].items())
+            print(f"{row['method']:18}{settings:30}{row['recall']:8.4f}{row['ms']:9.3f}{row['p95_ms']:9.3f}{row['speedup']:9.1f}")
+        print("Spark built-in LSH:", metrics["spark_builtin"])
         return 0
 
     if args.command == "worker":
