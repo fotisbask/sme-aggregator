@@ -7,6 +7,7 @@ import { registerSessions } from "./auth/session.ts";
 import { bookmarkRoutes } from "./bookmarks/routes.ts";
 import type { Database } from "./database.ts";
 import { notFound } from "./errors.ts";
+import { personalizationRoutes } from "./personalization/routes.ts";
 import { profileRoutes } from "./profiles/routes.ts";
 import { recommendationRoutes } from "./recommendations/routes.ts";
 import { registerSecurity } from "./security/plugin.ts";
@@ -50,6 +51,7 @@ export async function buildApp(dependencies: Dependencies, { hsts, webRoot, ...o
       await api.register(profileRoutes, dependencies);
       await api.register(recommendationRoutes, dependencies);
       await api.register(bookmarkRoutes, dependencies);
+      await api.register(personalizationRoutes, dependencies);
       await api.register(syncRoutes, dependencies);
     },
     { prefix: "/api" },
