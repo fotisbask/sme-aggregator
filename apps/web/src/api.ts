@@ -1,4 +1,5 @@
 import type { User } from "../../api/src/auth/schemas.ts";
+import type { Personalization, PersonalRecommendation } from "../../api/src/personalization/schemas.ts";
 import type {
   Facets,
   ProfileDetails as ApiProfileDetails,
@@ -20,7 +21,19 @@ type Json<T> = T extends Date
 export type ProfileDetails = Json<ApiProfileDetails>;
 export type Benchmark = Json<ApiBenchmark>;
 export type Source = Json<ApiSource>;
-export type { Cluster, Facets, Match, Partner, ProfileInput, ProfileSummary, SimilarProfile, SyncMode, User };
+export type {
+  Cluster,
+  Facets,
+  Match,
+  Partner,
+  Personalization,
+  PersonalRecommendation,
+  ProfileInput,
+  ProfileSummary,
+  SimilarProfile,
+  SyncMode,
+  User,
+};
 
 export type ProfilePage = { items: ProfileSummary[]; page: number; pageSize: number; total: number };
 export type JobStatus = { jobId: string; state: string; result: Record<string, number> | null; error: string | null };
@@ -74,6 +87,11 @@ export const api = {
   bookmarks: () => send<ProfileSummary[]>("GET", "/bookmarks"),
   addBookmark: (profileId: string) => send<void>("PUT", `/bookmarks/${id(profileId)}`),
   removeBookmark: (profileId: string) => send<void>("DELETE", `/bookmarks/${id(profileId)}`),
+
+  recordView: (profileId: string) => send<void>("POST", `/profiles/${id(profileId)}/views`),
+  myRecommendations: () => send<PersonalRecommendation[]>("GET", "/my/recommendations?limit=6"),
+  personalization: () => send<Personalization>("GET", "/my/personalization"),
+  setPersonalization: (enabled: boolean) => send<Personalization>("PUT", "/my/personalization", { enabled }),
 
   myProfiles: () => send<ProfileSummary[]>("GET", "/my/profiles"),
   createProfile: (body: ProfileInput) => send<ProfileDetails>("POST", "/profiles", body),

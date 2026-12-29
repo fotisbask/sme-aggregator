@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { api, ApiError, type Partner, type ProfileDetails, type SimilarProfile } from "../api.ts";
 import { BookmarkButton } from "../components/BookmarkButton.tsx";
@@ -7,6 +8,7 @@ import { Skills } from "../components/Skills.tsx";
 import { ErrorMessage, Loading } from "../components/Status.tsx";
 import { clusterLabel, formatDate, formatPercent, languageLabel, regionLabel, TYPE_LABELS } from "../labels.ts";
 import { safeEmail, safeUrl } from "../links.ts";
+import { useUser } from "../session.ts";
 import { NotFoundPage } from "./ErrorPage.tsx";
 
 export function ProfilePage() {
@@ -14,6 +16,17 @@ export function ProfilePage() {
   const { data: profile, error } = useQuery({ queryKey: ["profile", id], queryFn: () => api.profile(id) });
   const partners = useQuery({ queryKey: ["partners", id], queryFn: () => api.partners(id), enabled: Boolean(profile) });
   const similar = useQuery({ queryKey: ["similar", id], queryFn: () => api.similar(id), enabled: Boolean(profile) });
+
+  const { data: user } = useUser();
+  const queryClient = useQueryClient();
+  const viewedId = user && profile && !profile.editable ? profile.id : null;
+  useEffect(() => {
+    if (!viewedId) return;
+    api.recordView(viewedId).then(
+      () => ["my-recommendations", "personalization"].forEach((key) => queryClient.invalidateQueries({ queryKey: [key] })),
+      () => {},
+    );
+  }, [viewedId, queryClient]);
 
   if (error instanceof ApiError && [400, 404].includes(error.status)) return <NotFoundPage />;
   if (error) return <ErrorMessage error={error} />;

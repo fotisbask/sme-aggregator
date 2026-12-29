@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { api } from "../api.ts";
 import { Field } from "../components/Field.tsx";
@@ -13,9 +13,47 @@ export function AccountPage() {
       <p>
         Συνδεδεμένος ως <strong>{user?.email}</strong>
       </p>
+      <PersonalizationForm />
       <PasswordForm />
       <DeleteForm />
     </div>
+  );
+}
+
+function PersonalizationForm() {
+  const queryClient = useQueryClient();
+  const { data } = useQuery({ queryKey: ["personalization"], queryFn: api.personalization });
+  const change = useMutation({
+    mutationFn: api.setPersonalization,
+    onSuccess: (result) => {
+      queryClient.setQueryData(["personalization"], result);
+      queryClient.removeQueries({ queryKey: ["my-recommendations"] });
+    },
+  });
+  if (!data) return null;
+  return (
+    <section className="form">
+      <h2>Προσωπικές προτάσεις</h2>
+      <p>
+        {data.enabled
+          ? "Θυμόμαστε ποια προφίλ ανοίγεις, για να σου προτείνουμε παρόμοια. Δεν τα βλέπει άλλος χρήστης. Αν τις κλείσεις, το ιστορικό σβήνεται οριστικά."
+          : "Είναι κλειστές και δεν κρατάμε ιστορικό προβολών."}
+      </p>
+      {data.enabled && <p className="muted">Προφίλ στο ιστορικό: {data.viewedProfiles}</p>}
+      {change.error && (
+        <p className="notice error" role="alert">
+          {change.error.message}
+        </p>
+      )}
+      <button
+        type="button"
+        className="button secondary"
+        disabled={change.isPending}
+        onClick={() => change.mutate(!data.enabled)}
+      >
+        {data.enabled ? "Κλείσιμο και διαγραφή ιστορικού" : "Άνοιγμα προτάσεων"}
+      </button>
+    </section>
   );
 }
 
@@ -83,7 +121,7 @@ function DeleteForm() {
   return (
     <form className="form" onSubmit={onSubmit}>
       <h2>Διαγραφή λογαριασμού</h2>
-      <p>Σβήνονται οριστικά ο λογαριασμός, τα προφίλ που δημιούργησες και τα αποθηκευμένα σου.</p>
+      <p>Σβήνονται οριστικά ο λογαριασμός, τα προφίλ που δημιούργησες, τα αποθηκευμένα και το ιστορικό σου.</p>
       <Field
         label="Κωδικός για επιβεβαίωση"
         type="password"

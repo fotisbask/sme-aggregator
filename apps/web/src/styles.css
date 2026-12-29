@@ -1396,3 +1396,29 @@ input::placeholder {
     width: 40rem;
   }
 }
+
+.for-you {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem 2.5rem;
+  margin-block: 1.5rem;
+}
+
+.for-you > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.for-you h3 a {
+  color: var(--ink);
+}
+
+.for-you .reason {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}

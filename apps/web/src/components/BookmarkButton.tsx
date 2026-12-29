@@ -13,7 +13,10 @@ export function BookmarkButton({ profileId, name }: { profileId: string; name: s
 
   const toggle = useMutation({
     mutationFn: () => (saved ? api.removeBookmark(profileId) : api.addBookmark(profileId)),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["bookmarks"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["my-recommendations"] });
+      return queryClient.invalidateQueries({ queryKey: ["bookmarks"] });
+    },
   });
 
   const onClick = () => {

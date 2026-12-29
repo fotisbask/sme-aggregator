@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { api } from "../api.ts";
+import { ForYou } from "../components/ForYou.tsx";
 import { MatchCircles } from "../components/MatchCircles.tsx";
 import { countProfiles, formatPercent, sectorLabel, TYPE_PLURALS } from "../labels.ts";
 
@@ -52,6 +53,8 @@ export function HomePage() {
         </div>
         {featured && <MatchCircles match={featured} />}
       </section>
+
+      <ForYou />
 
       <section className="band">
         <div className="container type-links">
