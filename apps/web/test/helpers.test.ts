@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { fastestAt, logScale } from "../src/benchmark.ts";
 import { apiQuery, toggleFilter, withPage } from "../src/filters.ts";
 import { safeEmail, safeReturnPath, safeUrl } from "../src/links.ts";
 
@@ -33,4 +34,25 @@ test("αλλαγή φίλτρου γυρνά στην πρώτη σελίδα", 
   assert.equal(toggleFilter(params, "type", "freelancer").toString(), "type=sme&type=freelancer");
   assert.equal(toggleFilter(params, "type", "sme").toString(), "");
   assert.equal(withPage(params, 1).toString(), "type=sme");
+});
+
+test("η σύγκριση κρατά την πιο γρήγορη ρύθμιση που πιάνει τον στόχο", () => {
+  const row = (ms: number, recall: number) => ({
+    method: "lsh",
+    settings: {},
+    ms,
+    recall,
+    p95_ms: ms,
+    speedup: 1,
+    candidates: 1,
+  });
+  const rows = [row(5, 0.99), row(2, 0.96), row(1, 0.9)];
+  assert.equal(fastestAt(rows, "lsh")?.ms, 2);
+  assert.equal(fastestAt(rows, "regions"), undefined);
+});
+
+test("ο λογαριθμικός άξονας μοιράζει ίσα τις δεκάδες", () => {
+  const { ticks, at } = logScale([0.1, 33], 0, 300);
+  assert.deepEqual(ticks, [0.1, 1, 10, 100]);
+  assert.deepEqual([0.1, 1, 10, 100].map((value) => Math.round(at(value))), [0, 100, 200, 300]);
 });

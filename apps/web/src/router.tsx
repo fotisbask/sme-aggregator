@@ -11,6 +11,7 @@ import { MyProfilesPage } from "./pages/MyProfilesPage.tsx";
 import { ProfileFormPage } from "./pages/ProfileFormPage.tsx";
 import { ProfilePage } from "./pages/ProfilePage.tsx";
 import { SavedPage } from "./pages/SavedPage.tsx";
+import { SearchBenchmarkPage } from "./pages/SearchBenchmarkPage.tsx";
 import { SearchPage } from "./pages/SearchPage.tsx";
 
 export const router = createBrowserRouter([
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
       { path: "search", element: <SearchPage /> },
       { path: "profiles/:id", element: <ProfilePage /> },
       { path: "analytics", element: <AnalyticsPage /> },
+      { path: "analytics/search-speed", element: <SearchBenchmarkPage /> },
       { path: "login", element: <AuthPage key="login" mode="login" /> },
       { path: "register", element: <AuthPage key="register" mode="register" /> },
       {

@@ -25,6 +25,13 @@ export function AnalyticsPage() {
         <BarChart title="Ανά περιοχή" name="region" values={facets.region} label={regionLabel} />
       </div>
       {clusters.length > 0 && <Clusters clusters={clusters} />}
+      <section className="clusters">
+        <h2>Αναζήτηση σε ένα εκατομμύριο προφίλ</h2>
+        <p className="section-intro">
+          Πόσο γρηγορότερα βρίσκουμε παρόμοια προφίλ αν δεν τα συγκρίνουμε όλα, και πόσα σωστά αποτελέσματα χάνουμε.
+        </p>
+        <Link to="/analytics/search-speed">Δες το πείραμα</Link>
+      </section>
     </div>
   );
 }

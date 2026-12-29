@@ -5,6 +5,7 @@ import type {
   ProfileInput,
   ProfileSummary,
 } from "../../api/src/profiles/schemas.ts";
+import type { Benchmark as ApiBenchmark } from "../../api/src/recommendations/benchmark.ts";
 import type { Cluster, Match, Partner, SimilarProfile } from "../../api/src/recommendations/schemas.ts";
 import type { Source as ApiSource, SyncMode } from "../../api/src/sync/schemas.ts";
 
@@ -17,6 +18,7 @@ type Json<T> = T extends Date
       : T;
 
 export type ProfileDetails = Json<ApiProfileDetails>;
+export type Benchmark = Json<ApiBenchmark>;
 export type Source = Json<ApiSource>;
 export type { Cluster, Facets, Match, Partner, ProfileInput, ProfileSummary, SimilarProfile, SyncMode, User };
 
@@ -59,6 +61,7 @@ export const api = {
   similar: (profileId: string) => send<SimilarProfile[]>("GET", `/profiles/${id(profileId)}/similar?limit=6`),
   partners: (profileId: string) => send<Partner[]>("GET", `/profiles/${id(profileId)}/partners?limit=6`),
   clusters: () => send<Cluster[]>("GET", "/clusters"),
+  benchmark: () => send<Benchmark>("GET", "/search-benchmark"),
   bestMatches: () => send<Match[]>("GET", "/matches/best?limit=5"),
 
   me: () => send<{ user: User | null }>("GET", "/auth/me").then((response) => response.user),

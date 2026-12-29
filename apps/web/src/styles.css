@@ -9,6 +9,7 @@
   --need: #ffd02e;
   --match: #14633f;
   --match-mist: #dcefe5;
+  --region: #c2571a;
   --danger: #b3261e;
   --display: "Geologica Variable", system-ui, sans-serif;
   --body: "Commissioner Variable", system-ui, sans-serif;
@@ -1197,5 +1198,201 @@ input::placeholder {
   .button,
   .link-button {
     transition: background-color 120ms, color 120ms;
+  }
+}
+
+.benchmark-section {
+  margin-top: 3.5rem;
+}
+
+.time-bars {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.time-bars li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) 17rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.time-bars .bar {
+  height: 0.9rem;
+  min-width: 2px;
+}
+
+.bar.lsh,
+.bar.learned_hashing {
+  background: var(--offer);
+}
+
+.bar.regions,
+.bar.learned_regions {
+  background: var(--region);
+}
+
+.series {
+  --series: var(--ink);
+}
+
+.series.lsh,
+.series.learned_hashing {
+  --series: var(--offer);
+}
+
+.series.regions,
+.series.learned_regions {
+  --series: var(--region);
+}
+
+.recall-chart .legend {
+  flex-wrap: wrap;
+}
+
+.recall-chart .legend .series::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--series);
+  border-radius: 50%;
+  background: var(--series);
+}
+
+.recall-chart .legend .lsh::before,
+.recall-chart .legend .regions::before {
+  background: var(--paper);
+}
+
+.recall-chart .legend .exact::before {
+  border-radius: 0;
+}
+
+.chart-frame {
+  position: relative;
+  max-width: 56rem;
+  margin-top: 1rem;
+}
+
+.chart-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-frame text {
+  fill: var(--ink-soft);
+  font: 400 14px var(--body);
+}
+
+.chart-frame .grid {
+  stroke: var(--line);
+}
+
+.chart-frame polyline {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+}
+
+.chart-frame .lsh polyline,
+.chart-frame .regions polyline {
+  stroke-dasharray: 5 4;
+}
+
+.chart-frame .dot {
+  fill: var(--series);
+  stroke: var(--series);
+  stroke-width: 2;
+}
+
+.chart-frame .lsh .dot,
+.chart-frame .regions .dot {
+  fill: var(--paper);
+}
+
+.chart-frame .target {
+  fill: transparent;
+}
+
+.chart-frame g:focus {
+  outline: none;
+}
+
+.chart-frame g:focus-visible .target {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.chart-frame rect.exact {
+  fill: var(--ink);
+}
+
+.chart-tooltip {
+  position: absolute;
+  display: grid;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(1rem, 0.75rem);
+}
+
+.chart-tooltip.left {
+  transform: translate(calc(-100% - 1rem), 0.75rem);
+}
+
+.method-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.method-list dt {
+  font-weight: 600;
+}
+
+.method-list dd {
+  color: var(--ink-soft);
+}
+
+.table-scroll {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll :is(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table-scroll tbody th {
+  font-weight: 400;
+}
+
+@media (max-width: 48rem) {
+  .time-bars li {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-scroll {
+    overflow-x: auto;
+  }
+
+  .chart-frame {
+    width: 40rem;
   }
 }
