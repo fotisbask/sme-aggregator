@@ -26,7 +26,7 @@ flowchart LR
 | `db/` | Migrations και tests σχήματος | v0.1 |
 | `docs/` | [ER diagram και σχεδιαστικές επιλογές](docs/er-diagram.md) | v0.1 |
 | `mock-sources/` | Τρεις mock πλατφόρμες με διαφορετικά σχήματα | v0.2 |
-| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4 |
+| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4, v0.6 |
 | `apps/api/` | REST API (Fastify, TypeScript) και [ασφάλεια](docs/security.md) | v0.3, v0.5 |
 | `apps/web/` | Site σε React: αναζήτηση, προφίλ, προτάσεις, στατιστικά, λογαριασμός | v0.5 |
 
@@ -77,6 +77,7 @@ python -m pytest
 | `GET /api/profiles/{id}/similar` | Παρόμοια προφίλ (Spark) |
 | `GET /api/profiles/{id}/partners` | Πιθανοί συνεργάτες και γιατί ταιριάζουν (Spark) |
 | `GET /api/clusters` | Ομάδες προφίλ (Spark) |
+| `GET /api/search-benchmark` | Σύγκριση ακριβούς και προσεγγιστικής αναζήτησης |
 | `GET /api/matches/best` | Τα καλύτερα αμοιβαία ταιριάσματα |
 | `/api/auth/*`, `/api/my/profiles`, `/api/bookmarks` | Λογαριασμός, δικά μου προφίλ, αποθηκευμένα |
 | `GET /api/sources` | Οι πηγές και ο τελευταίος συγχρονισμός τους (διαχειριστής) |
@@ -94,9 +95,10 @@ npm run ml similarity    # υπολογίζει παρόμοια προφίλ
 npm run ml matchmaking   # υπολογίζει πιθανούς συνεργάτες
 npm run ml clustering    # χωρίζει τα προφίλ σε ομάδες
 npm run ml all           # και τα τρία με τη σειρά
+npm run benchmark       # πείραμα σε 1,2 εκατ. προφίλ, 3 με 5 λεπτά
 npm run test:pipeline
 ```
 
-Η μεθοδολογία και οι μετρήσεις είναι στο [docs/ml.md](docs/ml.md).
+Η μεθοδολογία και οι μετρήσεις είναι στο [docs/ml.md](docs/ml.md), και του πειράματος στο [docs/big-challenge.md](docs/big-challenge.md).
 
 Τερματισμός: `npm run infra:down` (τα δεδομένα διατηρούνται).
