@@ -4,6 +4,7 @@ import type { Database } from "../database.ts";
 import { notFound } from "../errors.ts";
 import { findProfileById } from "../profiles/repository.ts";
 import { ErrorResponse, ProfileParams } from "../profiles/schemas.ts";
+import { Benchmark, findBenchmark } from "./benchmark.ts";
 import { findBestMatches, findPartners, findSimilar, listClusters } from "./repository.ts";
 import { Cluster, LimitQuery, Match, Partner, SimilarProfile } from "./schemas.ts";
 
@@ -69,5 +70,21 @@ export const recommendationRoutes: FastifyPluginAsyncTypebox<{ db: Database }> =
       },
     },
     () => listClusters(db),
+  );
+
+  app.get(
+    "/search-benchmark",
+    {
+      schema: {
+        tags: ["recommendations"],
+        summary: "Σύγκριση ακριβούς και προσεγγιστικής αναζήτησης σε πάνω από 1 εκατομμύριο προφίλ",
+        response: { 200: Benchmark, 404: ErrorResponse },
+      },
+    },
+    async () => {
+      const benchmark = await findBenchmark(db);
+      if (!benchmark) throw notFound("Το πείραμα δεν έχει τρέξει ακόμη. Ξεκινά με npm run benchmark.");
+      return benchmark;
+    },
   );
 };

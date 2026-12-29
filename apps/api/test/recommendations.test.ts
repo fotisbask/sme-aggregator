@@ -90,3 +90,21 @@ test("τα καλύτερα ταιριάσματα είναι αμοιβαία �
   assert.deepEqual(match.secondOffers, ["seo"]);
   assert.deepEqual(match.firstOffers, ["hospitality"]);
 });
+
+test("το πείραμα αναζήτησης δίνει 404 πριν τρέξει και μετά τις μετρήσεις του", async () => {
+  await db.query("DELETE FROM ml_runs WHERE scenario = 'benchmark'");
+  assert.equal((await request("GET", "/api/search-benchmark")).status, 404);
+
+  const timing = { ms: 1.5, p95_ms: 2, candidates: 100 };
+  const params = { size: 1_200_000, queries: 500, k: 10, dimensions: 64, seed: 1 };
+  const methods = [{ method: "lsh", settings: { tables: 4, probes: 2 }, recall: 0.9, speedup: 20, ...timing }];
+  await db.query(
+    "INSERT INTO ml_runs (scenario, status, finished_at, params, metrics) VALUES ('benchmark', 'succeeded', '2999-01-01', $1, $2)",
+    [params, { exact: timing, methods, build_seconds: {} }],
+  );
+  const { status, body } = await request("GET", "/api/search-benchmark");
+  assert.equal(status, 200);
+  assert.equal(body.params.size, 1_200_000);
+  assert.deepEqual(body.exact, timing);
+  assert.deepEqual(body.methods, methods);
+});
