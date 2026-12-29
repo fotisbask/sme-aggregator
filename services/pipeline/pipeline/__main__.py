@@ -21,12 +21,14 @@ def build_parser():
     sync.add_argument("--file", help="read a local CSV export instead of calling the platform (freelancemarket)")
 
     ml = commands.add_parser("ml", help="run a Spark ML scenario and store its results")
-    ml.add_argument("scenario", choices=["similarity", "matchmaking", "clustering", "all"])
+    ml.add_argument("scenario", choices=["similarity", "matchmaking", "clustering", "personal", "all"])
     ml.add_argument("-k", type=int, default=10, help="results per profile (similarity, matchmaking)")
 
     benchmark = commands.add_parser("benchmark", help="compare exact and approximate search on synthetic profiles")
     benchmark.add_argument("--size", type=int, default=1_200_000)
     benchmark.add_argument("--queries", type=int, default=500)
+
+    commands.add_parser("evaluate-personal", help="measure personal recommendations on simulated users")
 
     commands.add_parser("worker", help="wait for sync jobs from the queue and run them")
     commands.add_parser("sources", help="list available connectors")
@@ -42,12 +44,14 @@ def main(argv=None):
     if args.command == "ml":
         from .ml.clustering import run_clustering
         from .ml.matchmaking import run_matchmaking
+        from .ml.personalization import run_personalization
         from .ml.similarity import run_similarity
 
         scenarios = {
             "similarity": lambda: run_similarity(args.k),
             "matchmaking": lambda: run_matchmaking(args.k),
             "clustering": run_clustering,
+            "personal": run_personalization,
         }
         for name in scenarios if args.scenario == "all" else [args.scenario]:
             metrics = scenarios[name]()
@@ -65,6 +69,13 @@ def main(argv=None):
             settings = " ".join(f"{key}={value}" for key, value in row["settings"].items())
             print(f"{row['method']:18}{settings:30}{row['recall']:8.4f}{row['ms']:9.3f}{row['p95_ms']:9.3f}{row['speedup']:9.1f}")
         print("Spark built-in LSH:", metrics["spark_builtin"])
+        return 0
+
+    if args.command == "evaluate-personal":
+        from .ml.personalization_eval import run_evaluation
+
+        for users, scores in run_evaluation().items():
+            print(f"users={users}", " ".join(f"{name}={value:.3f}" for name, value in scores.items()))
         return 0
 
     if args.command == "worker":

@@ -24,6 +24,7 @@
     "worker": "docker compose up -d pipeline",
     "ml": "docker compose run --rm pipeline python -m pipeline ml",
     "benchmark": "docker compose run --rm pipeline python -m pipeline benchmark",
+    "evaluate:personal": "docker compose run --rm pipeline python -m pipeline evaluate-personal",
     "test": "npm run test:db && npm run test:api && npm run test:web",
     "test:db": "node --env-file=.env --test \"db/test/*.test.mjs\"",
     "test:api": "npm test --workspace apps/api",
