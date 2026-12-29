@@ -1,3 +1,5 @@
+import os
+import sys
 from urllib.parse import unquote, urlsplit
 
 from pyspark.sql import SparkSession
@@ -6,6 +8,7 @@ from ..config import DATABASE_URL, POSTGRES_JAR, SPARK_MEMORY
 
 
 def create_session(app_name):
+    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     spark = (
         SparkSession.builder.master("local[*]")
         .appName(app_name)
