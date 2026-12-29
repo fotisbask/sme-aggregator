@@ -6,9 +6,9 @@ type SyncStats = Record<string, number>;
 
 export type EtlQueue = Queue<SyncJob, SyncStats | null, "sync">;
 
-export function createEtlQueue(redisUrl: string, name = "etl"): EtlQueue {
+export function createEtlQueue(redisUrl: string, password?: string, name = "etl"): EtlQueue {
   return new Queue(name, {
-    connection: { url: redisUrl },
+    connection: { url: redisUrl, password },
     defaultJobOptions: {
       attempts: 3,
       backoff: { type: "exponential", delay: 5000 },

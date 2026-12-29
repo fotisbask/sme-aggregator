@@ -1,6 +1,6 @@
 {
   "name": "sme-aggregator",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,19 +10,27 @@
     "apps/*"
   ],
   "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "npm run build && npm run serve",
+    "build": "npm run build --workspace apps/web",
+    "serve": "npm start --workspace apps/api",
+    "dev:api": "npm run dev --workspace apps/api",
+    "dev:web": "npm run dev --workspace apps/web",
+    "admin": "node --env-file=.env apps/api/src/auth/make-admin.ts",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose --profile pipeline down",
     "db:migrate": "node --env-file=.env db/migrate.mjs",
     "pipeline:build": "docker compose build pipeline",
     "worker": "docker compose up -d pipeline",
     "ml": "docker compose run --rm pipeline python -m pipeline ml",
-    "api": "npm run dev --workspace apps/api",
-    "test": "npm run test:db && npm run test:api",
+    "test": "npm run test:db && npm run test:api && npm run test:web",
     "test:db": "node --env-file=.env --test \"db/test/*.test.mjs\"",
     "test:api": "npm test --workspace apps/api",
-    "test:pipeline": "docker compose run --rm pipeline python -m pytest"
+    "test:pipeline": "docker compose run --rm pipeline python -m pytest",
+    "test:web": "npm test --workspace apps/web"
   },
   "dependencies": {
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "selfsigned": "^5.5.0"
   }
 }

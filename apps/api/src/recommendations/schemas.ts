@@ -22,6 +22,15 @@ export const Cluster = Type.Object({
   profiles: Type.Integer(),
 });
 
+export const Match = Type.Object({
+  score: Type.Number(),
+  first: ProfileSummary,
+  second: ProfileSummary,
+  secondOffers: Type.Array(Type.String()),
+  firstOffers: Type.Array(Type.String()),
+});
+
+export type Match = Static<typeof Match>;
 export type SimilarProfile = Static<typeof SimilarProfile>;
 export type Partner = Static<typeof Partner>;
 export type Cluster = Static<typeof Cluster>;

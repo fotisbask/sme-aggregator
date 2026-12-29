@@ -1,10 +1,11 @@
 import asyncio
 import logging
+from urllib.parse import quote
 
 import psycopg
 from bullmq import Worker
 
-from .config import DATABASE_URL, REDIS_URL
+from .config import DATABASE_URL, REDIS_PASSWORD, REDIS_URL
 from .connectors import CONNECTORS, get_connector
 from .load import ensure_source
 from .sync import run_sync
@@ -38,9 +39,16 @@ async def process(job, token):
     return stats
 
 
+def redis_url(url=REDIS_URL, password=REDIS_PASSWORD):
+    if not password:
+        return url
+    scheme, address = url.split("://", 1)
+    return f"{scheme}://:{quote(password, safe='')}@{address}"
+
+
 async def serve():
     register_sources()
-    worker = Worker(QUEUE_NAME, process, {"connection": REDIS_URL})
+    worker = Worker(QUEUE_NAME, process, {"connection": redis_url()})
     log.info("waiting for jobs on queue %r, press Ctrl+C to stop", QUEUE_NAME)
     try:
         await asyncio.Event().wait()

@@ -4,8 +4,8 @@ import type { Database } from "../database.ts";
 import { notFound } from "../errors.ts";
 import { findProfileById } from "../profiles/repository.ts";
 import { ErrorResponse, ProfileParams } from "../profiles/schemas.ts";
-import { findPartners, findSimilar, listClusters } from "./repository.ts";
-import { Cluster, LimitQuery, Partner, SimilarProfile } from "./schemas.ts";
+import { findBestMatches, findPartners, findSimilar, listClusters } from "./repository.ts";
+import { Cluster, LimitQuery, Match, Partner, SimilarProfile } from "./schemas.ts";
 
 export const recommendationRoutes: FastifyPluginAsyncTypebox<{ db: Database }> = async (app, { db }) => {
   const requireProfile = async (id: string) => {
@@ -44,6 +44,19 @@ export const recommendationRoutes: FastifyPluginAsyncTypebox<{ db: Database }> =
       await requireProfile(request.params.id);
       return findPartners(db, request.params.id, request.query.limit);
     },
+  );
+
+  app.get(
+    "/matches/best",
+    {
+      schema: {
+        tags: ["recommendations"],
+        summary: "Τα καλύτερα αμοιβαία ταιριάσματα, ένα ανά κλάδο",
+        querystring: LimitQuery,
+        response: { 200: Type.Array(Match), 400: ErrorResponse },
+      },
+    },
+    (request) => findBestMatches(db, request.query.limit),
   );
 
   app.get(

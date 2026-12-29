@@ -27,7 +27,7 @@ after(stop);
 
 const get = (url: string) => request("GET", url);
 const search = async (filters: string) => {
-  const { status, body } = await get(`/profiles?source=test-api&${filters}`);
+  const { status, body } = await get(`/api/profiles?source=test-api&${filters}`);
   assert.equal(status, 200);
   return body.items.map((item: { name: string }) => item.name);
 };
@@ -51,13 +51,13 @@ test("τα φίλτρα συνδυάζονται", async () => {
 });
 
 test("η σελιδοποίηση κρατά το συνολικό πλήθος", async () => {
-  const { body } = await get("/profiles?source=test-api&pageSize=2&page=2");
+  const { body } = await get("/api/profiles?source=test-api&pageSize=2&page=2");
   assert.equal(body.total, 3);
   assert.deepEqual(body.items.map((item: { name: string }) => item.name), ["Test Nikos 100%"]);
 });
 
 test("οι λεπτομέρειες έχουν πηγή και αρχικό link", async () => {
-  const { status, body } = await get(`/profiles/${ids.hotel}`);
+  const { status, body } = await get(`/api/profiles/${ids.hotel}`);
   assert.equal(status, 200);
   assert.deepEqual(body.source, { key: "test-api", name: "Test", url: "http://test" });
   assert.equal(body.profileUrl, "http://test/p");
@@ -65,20 +65,20 @@ test("οι λεπτομέρειες έχουν πηγή και αρχικό link
 });
 
 test("λάθος αιτήματα δίνουν 400 και άγνωστο προφίλ 404", async () => {
-  assert.equal((await get("/profiles?pageSize=1000")).status, 400);
-  assert.equal((await get("/profiles?type=robot")).status, 400);
-  assert.equal((await get("/profiles/123")).status, 400);
-  assert.equal((await get("/profiles/00000000-0000-4000-8000-000000000000")).status, 404);
+  assert.equal((await get("/api/profiles?pageSize=1000")).status, 400);
+  assert.equal((await get("/api/profiles?type=robot")).status, 400);
+  assert.equal((await get("/api/profiles/123")).status, 400);
+  assert.equal((await get("/api/profiles/00000000-0000-4000-8000-000000000000")).status, 404);
 });
 
 test("τα facets μετρούν μόνο ενεργά προφίλ", async () => {
-  const { body } = await get("/profiles/facets");
-  assert.deepEqual(body.source.find((s: { value: string }) => s.value === "test-api"), { value: "test-api", count: 3 });
+  const { body } = await get("/api/profiles/facets");
+  assert.deepEqual(body.source.find((s: { value: string }) => s.value === "test-api"), { value: "test-api", label: "Test", count: 3 });
 });
 
 test("το Swagger περιγράφει τα endpoints", async () => {
   const { body } = await get("/docs/json");
-  for (const path of ["/profiles", "/profiles/facets", "/profiles/{id}", "/sources", "/sync/{source}"]) {
+  for (const path of ["/api/profiles", "/api/profiles/facets", "/api/profiles/{id}", "/api/sources", "/api/sync/{source}"]) {
     assert.ok(path in body.paths, path);
   }
 });

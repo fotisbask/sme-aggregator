@@ -30,3 +30,8 @@ def test_failed_sync_fails_the_job(monkeypatch):
     monkeypatch.setattr(worker, "sync_source", broken_sync)
     with pytest.raises(RuntimeError):
         run_job()
+
+
+def test_redis_password_is_added_to_the_url():
+    assert worker.redis_url("redis://redis:6379", "a/b") == "redis://:a%2Fb@redis:6379"
+    assert worker.redis_url("redis://redis:6379", None) == "redis://redis:6379"

@@ -10,6 +10,8 @@ export const SUMMARY_COLUMNS = `
   p.skills_needed AS "skillsNeeded",
   json_build_object('key', s.key, 'name', s.name, 'url', s.url) AS source`;
 
+export type StoredProfile = Omit<ProfileDetails, "editable"> & { ownerId: string | null };
+
 const DETAIL_COLUMNS = `${SUMMARY_COLUMNS},
   p.profile_url AS "profileUrl",
   p.services, p.languages, p.keywords,
@@ -23,6 +25,7 @@ const DETAIL_COLUMNS = `${SUMMARY_COLUMNS},
     JOIN clusters c ON c.run_id = a.run_id AND c.cluster_id = a.cluster_id
     WHERE r.scenario = 'clustering'
   ) AS cluster,
+  p.owner_id AS "ownerId",
   p.is_active AS "isActive",
   p.source_updated_at AS "sourceUpdatedAt",
   p.updated_at AS "updatedAt"`;
@@ -69,29 +72,41 @@ export async function findProfiles(db: Database, query: ProfileQuery) {
 }
 
 export async function findProfileById(db: Database, id: string) {
-  const { rows } = await db.query<ProfileDetails>(
+  const { rows } = await db.query<StoredProfile>(
     `SELECT ${DETAIL_COLUMNS} FROM profiles p JOIN sources s ON s.id = p.source_id WHERE p.id = $1`,
     [id],
   );
   return rows[0];
 }
 
+export async function findProfilesByOwner(db: Database, ownerId: string) {
+  const { rows } = await db.query<ProfileSummary>(
+    `SELECT ${SUMMARY_COLUMNS} FROM profiles p JOIN sources s ON s.id = p.source_id
+     WHERE p.owner_id = $1 ORDER BY p.created_at DESC, p.id`,
+    [ownerId],
+  );
+  return rows;
+}
+
 export async function countFacets(db: Database) {
-  const { rows } = await db.query<{ facet: keyof Facets; value: string; count: number }>(`
-    SELECT f.facet, f.value, count(*)::int AS count
+  const { rows } = await db.query<{ facet: keyof Facets; value: string; label: string; count: number }>(`
+    SELECT f.facet, f.value, f.label, count(*)::int AS count
     FROM profiles p
     JOIN sources s ON s.id = p.source_id
     CROSS JOIN LATERAL (
-      VALUES ('type', p.type::text), ('sector', p.sector), ('region', p.region), ('source', s.key)
+      VALUES ('type', p.type::text, p.type::text), ('sector', p.sector, p.sector),
+             ('region', p.region, p.region), ('source', s.key, s.name)
       UNION ALL
-      SELECT 'skill', unnest(p.skills_offered)
-    ) AS f (facet, value)
+      SELECT 'skill', skill, skill FROM unnest(p.skills_offered) AS skill
+      UNION ALL
+      SELECT 'need', skill, skill FROM unnest(p.skills_needed) AS skill
+    ) AS f (facet, value, label)
     WHERE p.is_active AND f.value IS NOT NULL
-    GROUP BY f.facet, f.value
+    GROUP BY f.facet, f.value, f.label
     ORDER BY count DESC, f.value`);
 
-  const facets: Facets = { type: [], sector: [], region: [], source: [], skill: [] };
-  for (const { facet, value, count } of rows) facets[facet].push({ value, count });
+  const facets: Facets = { type: [], sector: [], region: [], source: [], skill: [], need: [] };
+  for (const { facet, ...value } of rows) facets[facet].push(value);
   return facets;
 }
 
@@ -113,15 +128,15 @@ function inputValues(input: ProfileInput) {
   ];
 }
 
-export async function createProfile(db: Database, input: ProfileInput) {
+export async function createProfile(db: Database, ownerId: string, input: ProfileInput) {
   const id = randomUUID();
   await db.query(
     `INSERT INTO profiles (
-       id, external_id, source_id, content_hash, source_updated_at,
+       id, external_id, source_id, owner_id, content_hash, source_updated_at,
        type, name, profile_url, description, sector, region, services, skills_offered, skills_needed
      )
-     VALUES ($1::uuid, $1::uuid::text, (SELECT id FROM sources WHERE key = $2), '', now(), $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-    [id, PORTAL_SOURCE, ...inputValues(input)],
+     VALUES ($1::uuid, $1::uuid::text, (SELECT id FROM sources WHERE key = $2), $3, '', now(), $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+    [id, PORTAL_SOURCE, ownerId, ...inputValues(input)],
   );
   return id;
 }

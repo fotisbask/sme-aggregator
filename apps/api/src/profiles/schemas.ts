@@ -63,6 +63,7 @@ export const ProfileDetails = Type.Object({
   attributes: Type.Record(Type.String(), Type.Unknown()),
   cluster: Type.Union([Type.Object({ id: Type.Integer(), label: Type.String() }), Type.Null()]),
   isActive: Type.Boolean(),
+  editable: Type.Boolean({ description: "Αν ο συνδεδεμένος χρήστης μπορεί να το αλλάξει" }),
   sourceUpdatedAt: Type.Union([Timestamp, Type.Null()]),
   updatedAt: Timestamp,
 });
@@ -74,7 +75,7 @@ export const ProfilePage = Type.Object({
   total: Type.Integer(),
 });
 
-const FacetValues = Type.Array(Type.Object({ value: Type.String(), count: Type.Integer() }));
+const FacetValues = Type.Array(Type.Object({ value: Type.String(), label: Type.String(), count: Type.Integer() }));
 
 export const Facets = Type.Object({
   type: FacetValues,
@@ -82,6 +83,7 @@ export const Facets = Type.Object({
   region: FacetValues,
   source: FacetValues,
   skill: FacetValues,
+  need: FacetValues,
 });
 
 export const ErrorResponse = Type.Object({

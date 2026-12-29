@@ -2,6 +2,7 @@ services:
   postgres:
     # Περιλαμβάνει το pgvector, αν αργότερα αποθηκεύσουμε embeddings
     image: pgvector/pgvector:pg16
+    security_opt: ["no-new-privileges:true"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -18,20 +19,26 @@ services:
 
   redis:
     image: redis:7-alpine
+    security_opt: ["no-new-privileges:true"]
     # Το BullMQ χρειάζεται noeviction, αλλιώς μπορεί να χαθούν jobs
-    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction", "--requirepass", "${REDIS_PASSWORD:?npm run setup}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
     ports:
       - "127.0.0.1:${REDIS_PORT}:6379"
     volumes:
       - redisdata:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
       interval: 5s
       timeout: 3s
       retries: 10
 
   mock-sources:
     image: python:3.12-alpine
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    cap_drop: [ALL]
     working_dir: /app
     command: ["python", "-u", "server.py", "--host", "0.0.0.0", "--port", "8090"]
     volumes:
@@ -46,6 +53,7 @@ services:
 
   pipeline:
     build: ./services/pipeline
+    security_opt: ["no-new-privileges:true"]
     profiles: ["pipeline"]
     restart: unless-stopped
     volumes:
@@ -53,6 +61,7 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
       MOCK_SOURCES_URL: http://mock-sources:8090
     depends_on:
       postgres:

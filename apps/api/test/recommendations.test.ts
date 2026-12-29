@@ -28,7 +28,7 @@ after(stop);
 const names = (items: { name: string }[]) => items.map((item) => item.name);
 
 test("χωρίς αποτελέσματα Spark η λίστα είναι άδεια", async () => {
-  const { status, body } = await request("GET", `/profiles/${ids[0]}/similar`);
+  const { status, body } = await request("GET", `/api/profiles/${ids[0]}/similar`);
   assert.equal(status, 200);
   assert.deepEqual(body, []);
 });
@@ -39,10 +39,10 @@ test("τα παρόμοια προφίλ έρχονται από το τελευ
   await db.query("INSERT INTO similar_profiles VALUES ($1, $2, 1, $3, 0.1)", [old, ids[0], ids[1]]);
   await db.query("INSERT INTO similar_profiles VALUES ($1, $2, 2, $3, 0.5), ($1, $2, 1, $4, 0.9)", [latest, ...ids]);
 
-  const { body } = await request("GET", `/profiles/${ids[0]}/similar`);
+  const { body } = await request("GET", `/api/profiles/${ids[0]}/similar`);
   assert.deepEqual(names(body), ["Nikos", "Maria"]);
   assert.equal(body[0].score, 0.9);
-  assert.deepEqual(names((await request("GET", `/profiles/${ids[0]}/similar?limit=1`)).body), ["Nikos"]);
+  assert.deepEqual(names((await request("GET", `/api/profiles/${ids[0]}/similar?limit=1`)).body), ["Nikos"]);
 });
 
 test("οι συνεργάτες εξηγούν γιατί ταιριάζουν", async () => {
@@ -52,7 +52,7 @@ test("οι συνεργάτες εξηγούν γιατί ταιριάζουν",
     ids[0],
     ids[1],
   ]);
-  const { body } = await request("GET", `/profiles/${ids[0]}/partners`);
+  const { body } = await request("GET", `/api/profiles/${ids[0]}/partners`);
   assert.deepEqual(names(body), ["Maria"]);
   assert.deepEqual(body[0].partnerOffers, ["seo"]);
   assert.deepEqual(body[0].partnerNeeds, ["hospitality"]);
@@ -63,13 +63,25 @@ test("η ομάδα φαίνεται στη λίστα ομάδων και στ�
   await db.query("INSERT INTO clusters VALUES ($1, 0, 'Τουρισμός', '{hotel,tours}')", [run]);
   await db.query("INSERT INTO cluster_assignments VALUES ($1, $2, 0), ($1, $3, 0)", [run, ids[0], ids[1]]);
 
-  assert.deepEqual((await request("GET", "/clusters")).body, [
+  assert.deepEqual((await request("GET", "/api/clusters")).body, [
     { id: 0, label: "Τουρισμός", topTerms: ["hotel", "tours"], profiles: 2 },
   ]);
-  assert.deepEqual((await request("GET", `/profiles/${ids[0]}`)).body.cluster, { id: 0, label: "Τουρισμός" });
-  assert.equal((await request("GET", `/profiles/${ids[2]}`)).body.cluster, null);
+  assert.deepEqual((await request("GET", `/api/profiles/${ids[0]}`)).body.cluster, { id: 0, label: "Τουρισμός" });
+  assert.equal((await request("GET", `/api/profiles/${ids[2]}`)).body.cluster, null);
 });
 
 test("άγνωστο προφίλ δίνει 404", async () => {
-  assert.equal((await request("GET", "/profiles/00000000-0000-4000-8000-000000000000/partners")).status, 404);
+  assert.equal((await request("GET", "/api/profiles/00000000-0000-4000-8000-000000000000/partners")).status, 404);
+});
+
+test("τα καλύτερα ταιριάσματα είναι αμοιβαία και εξηγούνται", async () => {
+  await db.query("UPDATE profiles SET type = 'freelancer', sector = 'Test' WHERE id = $1", [ids[1]]);
+  await db.query("UPDATE profiles SET sector = 'Test' WHERE id = $1", [ids[0]]);
+  const { status, body } = await request("GET", "/api/matches/best");
+  assert.equal(status, 200);
+  const [match] = body;
+  assert.equal(match.first.name, "Hotel");
+  assert.equal(match.second.name, "Maria");
+  assert.deepEqual(match.secondOffers, ["seo"]);
+  assert.deepEqual(match.firstOffers, ["hospitality"]);
 });
