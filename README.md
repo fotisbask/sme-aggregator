@@ -9,7 +9,7 @@ Smart-Helix Hackathon, Project 2.
 
 ```mermaid
 flowchart LR
-    web[React] -->|REST| api[API · Fastify]
+    web[React] -->|HTTPS / REST| api[API · Fastify]
     api -->|διαβάζει| db[(PostgreSQL)]
     api -->|προσθέτει job| queue[(Redis · BullMQ)]
     queue --> pipeline[Pipeline · connectors + PySpark]
@@ -27,20 +27,28 @@ flowchart LR
 | `docs/` | [ER diagram και σχεδιαστικές επιλογές](docs/er-diagram.md) | v0.1 |
 | `mock-sources/` | Τρεις mock πλατφόρμες με διαφορετικά σχήματα | v0.2 |
 | `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4 |
-| `apps/api/` | REST API (Fastify, TypeScript) | v0.3 |
-| `apps/web/` | React front-end | v0.5 |
+| `apps/api/` | REST API (Fastify, TypeScript) και [ασφάλεια](docs/security.md) | v0.3, v0.5 |
+| `apps/web/` | Site σε React: αναζήτηση, προφίλ, προτάσεις, στατιστικά, λογαριασμός | v0.5 |
 
 ## Εκτέλεση
 
-Χρειάζονται Docker, Node.js 22.18+ και Python 3.11+.
+Χρειάζονται Docker, Node.js 22.18+ και, για τοπική εκτέλεση των connectors, Python 3.11+.
 
 ```bash
-cp .env.example .env
 npm install
+npm run setup        # .env με τυχαία μυστικά και πιστοποιητικό HTTPS
 npm run infra:up     # PostgreSQL, Redis και mock πηγές
 npm run db:migrate   # δημιουργία πινάκων
 npm test
+npm start            # χτίζει το site και ξεκινά τον server
 ```
+
+Το site ανοίγει στο https://localhost:3000 και η τεκμηρίωση Swagger στο https://localhost:3000/docs.
+
+Με αυτο-υπογεγραμμένο πιστοποιητικό ο browser δείχνει προειδοποίηση. Για να μη φαίνεται, εγκατάστησε το
+[mkcert](https://github.com/FiloSottile/mkcert), τρέξε `mkcert -install` και μετά `npm run setup -- --renew-cert`.
+
+Για πρόσβαση στη σελίδα «Πηγές», κάνε εγγραφή στο site και μετά `npm run admin -- email@example.com`.
 
 ### Συγχρονισμός πηγών
 
@@ -58,24 +66,22 @@ python -m pytest
 
 ### API
 
-```bash
-npm run api
-```
-
-Τρέχει στο http://127.0.0.1:3000 και η τεκμηρίωση Swagger είναι στο http://127.0.0.1:3000/docs.
+Όλα τα endpoints ξεκινούν με `/api`. Για ανάπτυξη με αυτόματη ανανέωση: `npm run dev:api` και, σε δεύτερο terminal, `npm run dev:web`.
 
 | Endpoint | Τι επιστρέφει |
 |---|---|
-| `GET /profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`) και σελιδοποίηση (`page`, `pageSize`) |
-| `GET /profiles/facets` | Τιμές για τα φίλτρα και πλήθος προφίλ σε καθεμία |
-| `GET /profiles/{id}` | Όλα τα στοιχεία ενός προφίλ |
-| `POST /profiles`, `PUT` και `DELETE /profiles/{id}` | Διαχείριση προφίλ που δημιουργήθηκαν στο portal. Όσα ήρθαν από πηγή δεν αλλάζουν (`409`) |
-| `GET /profiles/{id}/similar` | Παρόμοια προφίλ (Spark) |
-| `GET /profiles/{id}/partners` | Πιθανοί συνεργάτες και γιατί ταιριάζουν (Spark) |
-| `GET /clusters` | Ομάδες προφίλ (Spark) |
-| `GET /sources` | Οι πηγές και ο τελευταίος συγχρονισμός τους |
-| `POST /sync/{source}` | Βάζει συγχρονισμό στην ουρά (`mode`: `incremental` ή `full`) |
-| `GET /sync/jobs/{id}` | Η πορεία ενός συγχρονισμού |
+| `GET /api/profiles` | Λίστα με αναζήτηση (`q`), φίλτρα (`type`, `sector`, `region`, `source`, `skill`) και σελιδοποίηση (`page`, `pageSize`) |
+| `GET /api/profiles/facets` | Τιμές για τα φίλτρα και πλήθος προφίλ σε καθεμία |
+| `GET /api/profiles/{id}` | Όλα τα στοιχεία ενός προφίλ |
+| `POST /api/profiles`, `PUT` και `DELETE /api/profiles/{id}` | Διαχείριση προφίλ που δημιουργήθηκαν στο portal. Όσα ήρθαν από πηγή δεν αλλάζουν (`409`) |
+| `GET /api/profiles/{id}/similar` | Παρόμοια προφίλ (Spark) |
+| `GET /api/profiles/{id}/partners` | Πιθανοί συνεργάτες και γιατί ταιριάζουν (Spark) |
+| `GET /api/clusters` | Ομάδες προφίλ (Spark) |
+| `GET /api/matches/best` | Τα καλύτερα αμοιβαία ταιριάσματα |
+| `/api/auth/*`, `/api/my/profiles`, `/api/bookmarks` | Λογαριασμός, δικά μου προφίλ, αποθηκευμένα |
+| `GET /api/sources` | Οι πηγές και ο τελευταίος συγχρονισμός τους (διαχειριστής) |
+| `POST /api/sync/{source}` | Βάζει συγχρονισμό στην ουρά, `mode`: `incremental` ή `full` (διαχειριστής) |
+| `GET /api/sync/jobs/{id}` | Η πορεία ενός συγχρονισμού (διαχειριστής) |
 
 ### Pipeline και Spark
 
@@ -83,7 +89,7 @@ npm run api
 
 ```bash
 npm run pipeline:build   # μία φορά, και όταν αλλάζουν οι βιβλιοθήκες
-npm run worker           # εκτελεί τα POST /sync στο παρασκήνιο
+npm run worker           # εκτελεί τα POST /api/sync στο παρασκήνιο
 npm run ml similarity    # υπολογίζει παρόμοια προφίλ
 npm run ml matchmaking   # υπολογίζει πιθανούς συνεργάτες
 npm run test:pipeline

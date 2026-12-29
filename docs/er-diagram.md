@@ -12,6 +12,30 @@ erDiagram
     ml_runs ||--o{ clusters : "παράγει"
     clusters ||--o{ cluster_assignments : "περιέχει"
 
+    users ||--o{ sessions : "συνδέεται με"
+    users ||--o{ bookmarks : "αποθηκεύει"
+    profiles ||--o{ bookmarks : "αποθηκεύεται σε"
+    users |o--o{ profiles : "δημιουργεί"
+
+    users {
+        uuid id PK
+        bytea email_index UK
+        bytea email_encrypted
+        text password_hash
+        user_role role
+        timestamptz created_at
+    }
+    sessions {
+        bytea token_hash PK
+        uuid user_id FK
+        timestamptz created_at
+        timestamptz expires_at
+    }
+    bookmarks {
+        uuid user_id PK, FK
+        uuid profile_id PK, FK
+        timestamptz created_at
+    }
     sources {
         smallint id PK
         text key UK
@@ -22,6 +46,7 @@ erDiagram
     profiles {
         uuid id PK
         smallint source_id FK "UK μαζί με external_id"
+        uuid owner_id FK
         text external_id
         text profile_url
         profile_type type
@@ -54,6 +79,8 @@ erDiagram
         integer updated
         integer unchanged
         integer rejected
+        integer deactivated
+        timestamptz watermark
         text error
     }
     ml_runs {
