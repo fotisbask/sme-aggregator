@@ -11,12 +11,16 @@
   ],
   "scripts": {
     "infra:up": "docker compose up -d --wait",
-    "infra:down": "docker compose down",
+    "infra:down": "docker compose --profile pipeline down",
     "db:migrate": "node --env-file=.env db/migrate.mjs",
+    "pipeline:build": "docker compose build pipeline",
+    "worker": "docker compose up -d pipeline",
+    "ml": "docker compose run --rm pipeline python -m pipeline ml",
     "api": "npm run dev --workspace apps/api",
     "test": "npm run test:db && npm run test:api",
     "test:db": "node --env-file=.env --test \"db/test/*.test.mjs\"",
-    "test:api": "npm test --workspace apps/api"
+    "test:api": "npm test --workspace apps/api",
+    "test:pipeline": "docker compose run --rm pipeline python -m pytest"
   },
   "dependencies": {
     "pg": "^8.23.1"
