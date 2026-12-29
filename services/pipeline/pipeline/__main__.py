@@ -20,8 +20,8 @@ def build_parser():
     sync.add_argument("--file", help="read a local CSV export instead of calling the platform (freelancemarket)")
 
     ml = commands.add_parser("ml", help="run a Spark ML scenario and store its results")
-    ml.add_argument("scenario", choices=["similarity", "matchmaking"])
-    ml.add_argument("-k", type=int, default=10, help="results per profile")
+    ml.add_argument("scenario", choices=["similarity", "matchmaking", "clustering", "all"])
+    ml.add_argument("-k", type=int, default=10, help="results per profile (similarity, matchmaking)")
 
     commands.add_parser("worker", help="wait for sync jobs from the queue and run them")
     commands.add_parser("sources", help="list available connectors")
@@ -35,12 +35,18 @@ def main(argv=None):
         logging.getLogger(name).setLevel(logging.WARNING)
 
     if args.command == "ml":
+        from .ml.clustering import run_clustering
         from .ml.matchmaking import run_matchmaking
         from .ml.similarity import run_similarity
 
-        scenarios = {"similarity": run_similarity, "matchmaking": run_matchmaking}
-        metrics = scenarios[args.scenario](args.k)
-        print(args.scenario, " ".join(f"{name}={value}" for name, value in metrics.items()))
+        scenarios = {
+            "similarity": lambda: run_similarity(args.k),
+            "matchmaking": lambda: run_matchmaking(args.k),
+            "clustering": run_clustering,
+        }
+        for name in scenarios if args.scenario == "all" else [args.scenario]:
+            metrics = scenarios[name]()
+            print(name, " ".join(f"{key}={value}" for key, value in metrics.items()), flush=True)
         return 0
 
     if args.command == "worker":
