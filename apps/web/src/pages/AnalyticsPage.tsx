@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { api, type Facets } from "../api.ts";
+import { api, type Cluster, type Facets } from "../api.ts";
 import { ErrorMessage, Loading } from "../components/Status.tsx";
 import type { FilterName } from "../filters.ts";
-import { countProfiles, formatNumber, regionLabel, sectorLabel, typeLabel } from "../labels.ts";
+import { clusterLabel, countProfiles, formatNumber, regionLabel, sectorLabel, typeLabel } from "../labels.ts";
 
 export function AnalyticsPage() {
   const { data: facets, error } = useQuery({ queryKey: ["facets"], queryFn: api.facets });
+  const { data: clusters = [] } = useQuery({ queryKey: ["clusters"], queryFn: api.clusters });
   if (error) return <ErrorMessage error={error} />;
   if (!facets) return <Loading />;
   const total = facets.type.reduce((sum, { count }) => sum + count, 0);
@@ -23,7 +24,31 @@ export function AnalyticsPage() {
         <BarChart title="Ανά κλάδο" name="sector" values={facets.sector} label={sectorLabel} />
         <BarChart title="Ανά περιοχή" name="region" values={facets.region} label={regionLabel} />
       </div>
+      {clusters.length > 0 && <Clusters clusters={clusters} />}
     </div>
+  );
+}
+
+function Clusters({ clusters }: { clusters: Cluster[] }) {
+  return (
+    <section className="clusters">
+      <h2>Ομάδες που βρήκε η ανάλυση</h2>
+      <p className="section-intro">
+        Ο αλγόριθμος χώρισε τα προφίλ με βάση όσα γράφουν. Το όνομα κάθε ομάδας είναι ο πιο συχνός κλάδος της, και από κάτω
+        οι λέξεις που την ξεχωρίζουν.
+      </p>
+      <ul>
+        {clusters.map((cluster) => (
+          <li key={cluster.id}>
+            <h3>
+              <Link to={`/search?cluster=${cluster.id}`}>{clusterLabel(cluster.label)}</Link>
+            </h3>
+            <p>{countProfiles(cluster.profiles)}</p>
+            <p className="muted">{cluster.topTerms.join(", ")}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

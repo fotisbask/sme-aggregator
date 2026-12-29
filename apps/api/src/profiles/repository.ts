@@ -52,6 +52,15 @@ function buildFilters(query: ProfileQuery) {
   if (query.sector?.length) add((p) => `p.sector = ANY(${p})`, query.sector);
   if (query.region?.length) add((p) => `p.region = ANY(${p})`, query.region);
   if (query.source?.length) add((p) => `s.key = ANY(${p})`, query.source);
+  if (query.cluster?.length) {
+    add(
+      (p) => `EXISTS (
+        SELECT 1 FROM current_ml_runs r JOIN cluster_assignments a ON a.run_id = r.run_id
+        WHERE r.scenario = 'clustering' AND a.profile_id = p.id AND a.cluster_id = ANY(${p}::int[])
+      )`,
+      query.cluster,
+    );
+  }
   if (query.skill?.length) add((p) => `p.skills_offered @> ${p}::text[]`, query.skill.map((v) => v.toLowerCase()));
 
   return { where: conditions.join(" AND "), params };

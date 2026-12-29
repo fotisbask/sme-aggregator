@@ -923,6 +923,25 @@ input::placeholder {
   height: 0.8rem;
 }
 
+.clusters {
+  margin-top: 4rem;
+}
+
+.clusters ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0 3rem;
+}
+
+.clusters li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.clusters h3 a {
+  color: var(--ink);
+}
+
 .form {
   display: grid;
   gap: 1.35rem;

@@ -57,6 +57,10 @@ const LANGUAGE_LABELS: Record<string, string> = {
 export const typeLabel = (value: string) => TYPE_PLURALS[value as ProfileType] ?? value;
 export const sectorLabel = (value: string) => SECTOR_LABELS[value] ?? value;
 export const regionLabel = (value: string) => REGION_LABELS[value] ?? value;
+export const clusterLabel = (value: string) => {
+  const [sector, term] = value.split(": ");
+  return term ? `${sectorLabel(sector)}: ${term}` : sectorLabel(sector);
+};
 export const languageLabel = (value: string) => LANGUAGE_LABELS[value] ?? value;
 
 const numbers = new Intl.NumberFormat("el-GR");

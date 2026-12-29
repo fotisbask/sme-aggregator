@@ -5,7 +5,7 @@ import { BookmarkButton } from "../components/BookmarkButton.tsx";
 import { ProfileFacts } from "../components/ProfileRow.tsx";
 import { Skills } from "../components/Skills.tsx";
 import { ErrorMessage, Loading } from "../components/Status.tsx";
-import { formatDate, formatPercent, languageLabel, regionLabel, TYPE_LABELS } from "../labels.ts";
+import { clusterLabel, formatDate, formatPercent, languageLabel, regionLabel, TYPE_LABELS } from "../labels.ts";
 import { safeEmail, safeUrl } from "../links.ts";
 import { NotFoundPage } from "./ErrorPage.tsx";
 
@@ -160,7 +160,9 @@ function About({ profile }: { profile: ProfileDetails }) {
         {profile.cluster && (
           <>
             <dt>Ομάδα</dt>
-            <dd>{profile.cluster.label}</dd>
+            <dd>
+              <Link to={`/search?cluster=${profile.cluster.id}`}>{clusterLabel(profile.cluster.label)}</Link>
+            </dd>
           </>
         )}
         {profile.companySize && (

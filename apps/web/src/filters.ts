@@ -1,4 +1,4 @@
-export const FILTERS = ["type", "sector", "region", "skill", "source"] as const;
+export const FILTERS = ["type", "sector", "region", "skill", "cluster", "source"] as const;
 export type FilterName = (typeof FILTERS)[number];
 
 export const PAGE_SIZE = 20;

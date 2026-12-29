@@ -68,6 +68,11 @@ test("η ομάδα φαίνεται στη λίστα ομάδων και στ�
   ]);
   assert.deepEqual((await request("GET", `/api/profiles/${ids[0]}`)).body.cluster, { id: 0, label: "Τουρισμός" });
   assert.equal((await request("GET", `/api/profiles/${ids[2]}`)).body.cluster, null);
+
+  const inCluster = await request("GET", "/api/profiles?source=test-api&cluster=0");
+  assert.deepEqual(names(inCluster.body.items), ["Hotel", "Maria"]);
+  assert.equal((await request("GET", "/api/profiles?source=test-api&cluster=1")).body.total, 0);
+  assert.equal((await request("GET", "/api/profiles?cluster=abc")).status, 400);
 });
 
 test("άγνωστο προφίλ δίνει 404", async () => {

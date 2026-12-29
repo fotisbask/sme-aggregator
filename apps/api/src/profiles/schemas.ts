@@ -16,6 +16,9 @@ export const ProfileQuery = Type.Object({
   region: Type.Optional(TextList),
   source: Type.Optional(TextList),
   skill: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { maxItems: 20, description: "Πρέπει να τις προσφέρει όλες" })),
+  cluster: Type.Optional(
+    Type.Array(Type.Integer({ minimum: 0, maximum: 1000 }), { maxItems: 20, description: "Ομάδες από το clustering" }),
+  ),
   page: Type.Integer({ minimum: 1, maximum: 100000, default: 1 }),
   pageSize: Type.Integer({ minimum: 1, maximum: 100, default: 20 }),
 });

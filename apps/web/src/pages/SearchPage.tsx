@@ -16,6 +16,7 @@ export function SearchPage() {
 
   const query = apiQuery(params);
   const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets });
+  const clusters = useQuery({ queryKey: ["clusters"], queryFn: api.clusters });
   const results = useQuery({
     queryKey: ["profiles", query],
     queryFn: () => api.profiles(query),
@@ -75,6 +76,7 @@ export function SearchPage() {
             {facets.data && (
               <Filters
                 facets={facets.data}
+                clusters={clusters.data ?? []}
                 params={params}
                 onToggle={(name, value) => setParams(toggleFilter(params, name, value), { preventScrollReset: true })}
               />

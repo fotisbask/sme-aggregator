@@ -1,25 +1,35 @@
 import { useState } from "react";
-import type { Facets } from "../api.ts";
+import type { Cluster, Facets } from "../api.ts";
 import type { FilterName } from "../filters.ts";
-import { formatNumber, regionLabel, sectorLabel, typeLabel } from "../labels.ts";
+import { clusterLabel, formatNumber, regionLabel, sectorLabel, typeLabel } from "../labels.ts";
 
 const GROUPS: { name: FilterName; title: string; label?: (value: string) => string }[] = [
   { name: "type", title: "Τύπος", label: typeLabel },
   { name: "sector", title: "Κλάδος", label: sectorLabel },
   { name: "region", title: "Περιοχή", label: regionLabel },
   { name: "skill", title: "Προσφέρει" },
+  { name: "cluster", title: "Ομάδα", label: clusterLabel },
   { name: "source", title: "Πηγή" },
 ];
 const VISIBLE = 6;
 
-type FiltersProps = { facets: Facets; params: URLSearchParams; onToggle: (name: FilterName, value: string) => void };
+type FiltersProps = {
+  facets: Facets;
+  clusters: Cluster[];
+  params: URLSearchParams;
+  onToggle: (name: FilterName, value: string) => void;
+};
 
-export function Filters({ facets, params, onToggle }: FiltersProps) {
-  return GROUPS.map((group) => (
+export function Filters({ facets, clusters, params, onToggle }: FiltersProps) {
+  const options = {
+    ...facets,
+    cluster: clusters.map(({ id, label, profiles }) => ({ value: String(id), label, count: profiles })),
+  };
+  return GROUPS.filter((group) => options[group.name].length > 0).map((group) => (
     <FilterGroup
       key={group.name}
       title={group.title}
-      options={facets[group.name].map((option) => ({ ...option, label: group.label?.(option.value) ?? option.label }))}
+      options={options[group.name].map((option) => ({ ...option, label: group.label?.(option.label) ?? option.label }))}
       selected={params.getAll(group.name)}
       onToggle={(value) => onToggle(group.name, value)}
     />

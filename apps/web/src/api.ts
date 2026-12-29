@@ -5,7 +5,7 @@ import type {
   ProfileInput,
   ProfileSummary,
 } from "../../api/src/profiles/schemas.ts";
-import type { Match, Partner, SimilarProfile } from "../../api/src/recommendations/schemas.ts";
+import type { Cluster, Match, Partner, SimilarProfile } from "../../api/src/recommendations/schemas.ts";
 import type { Source as ApiSource, SyncMode } from "../../api/src/sync/schemas.ts";
 
 type Json<T> = T extends Date
@@ -18,7 +18,7 @@ type Json<T> = T extends Date
 
 export type ProfileDetails = Json<ApiProfileDetails>;
 export type Source = Json<ApiSource>;
-export type { Facets, Match, Partner, ProfileInput, ProfileSummary, SimilarProfile, SyncMode, User };
+export type { Cluster, Facets, Match, Partner, ProfileInput, ProfileSummary, SimilarProfile, SyncMode, User };
 
 export type ProfilePage = { items: ProfileSummary[]; page: number; pageSize: number; total: number };
 export type JobStatus = { jobId: string; state: string; result: Record<string, number> | null; error: string | null };
@@ -58,6 +58,7 @@ export const api = {
   profile: (profileId: string) => send<ProfileDetails>("GET", `/profiles/${id(profileId)}`),
   similar: (profileId: string) => send<SimilarProfile[]>("GET", `/profiles/${id(profileId)}/similar?limit=6`),
   partners: (profileId: string) => send<Partner[]>("GET", `/profiles/${id(profileId)}/partners?limit=6`),
+  clusters: () => send<Cluster[]>("GET", "/clusters"),
   bestMatches: () => send<Match[]>("GET", "/matches/best?limit=5"),
 
   me: () => send<{ user: User | null }>("GET", "/auth/me").then((response) => response.user),
