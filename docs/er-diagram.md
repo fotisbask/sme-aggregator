@@ -16,6 +16,11 @@ erDiagram
     users ||--o{ bookmarks : "αποθηκεύει"
     profiles ||--o{ bookmarks : "αποθηκεύεται σε"
     users |o--o{ profiles : "δημιουργεί"
+    users ||--o{ profile_views : "βλέπει"
+    profiles ||--o{ profile_views : "προβάλλεται σε"
+    users ||--o{ personal_recommendations : "λαμβάνει"
+    profiles ||--o{ personal_recommendations : "προτείνεται σε"
+    ml_runs ||--o{ personal_recommendations : "παράγει"
 
     users {
         uuid id PK
@@ -23,6 +28,7 @@ erDiagram
         bytea email_encrypted
         text password_hash
         user_role role
+        boolean personalized
         timestamptz created_at
     }
     sessions {
@@ -35,6 +41,20 @@ erDiagram
         uuid user_id PK, FK
         uuid profile_id PK, FK
         timestamptz created_at
+    }
+    profile_views {
+        uuid user_id PK, FK
+        uuid profile_id PK, FK
+        integer views
+        timestamptz last_viewed_at
+    }
+    personal_recommendations {
+        bigint run_id PK, FK
+        uuid user_id PK, FK
+        smallint rank PK
+        uuid profile_id FK
+        double score
+        uuid because_profile_id FK
     }
     sources {
         smallint id PK

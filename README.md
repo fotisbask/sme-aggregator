@@ -26,7 +26,7 @@ flowchart LR
 | `db/` | Migrations και tests σχήματος | v0.1 |
 | `docs/` | [ER diagram και σχεδιαστικές επιλογές](docs/er-diagram.md) | v0.1 |
 | `mock-sources/` | Τρεις mock πλατφόρμες με διαφορετικά σχήματα | v0.2 |
-| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4, v0.6 |
+| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4, v0.6, v0.7 |
 | `apps/api/` | REST API (Fastify, TypeScript) και [ασφάλεια](docs/security.md) | v0.3, v0.5 |
 | `apps/web/` | Site σε React: αναζήτηση, προφίλ, προτάσεις, στατιστικά, λογαριασμός | v0.5 |
 
@@ -79,6 +79,9 @@ python -m pytest
 | `GET /api/clusters` | Ομάδες προφίλ (Spark) |
 | `GET /api/search-benchmark` | Σύγκριση ακριβούς και προσεγγιστικής αναζήτησης |
 | `GET /api/matches/best` | Τα καλύτερα αμοιβαία ταιριάσματα |
+| `GET /api/my/recommendations` | Προσωπικές προτάσεις και γιατί προτείνονται |
+| `POST /api/profiles/{id}/views` | Καταγράφει προβολή συνδεδεμένου χρήστη |
+| `GET`, `PUT /api/my/personalization` | Άνοιγμα ή κλείσιμο προσωπικών προτάσεων |
 | `/api/auth/*`, `/api/my/profiles`, `/api/bookmarks` | Λογαριασμός, δικά μου προφίλ, αποθηκευμένα |
 | `GET /api/sources` | Οι πηγές και ο τελευταίος συγχρονισμός τους (διαχειριστής) |
 | `POST /api/sync/{source}` | Βάζει συγχρονισμό στην ουρά, `mode`: `incremental` ή `full` (διαχειριστής) |
@@ -94,7 +97,8 @@ npm run worker           # εκτελεί τα POST /api/sync στο παρασ�
 npm run ml similarity    # υπολογίζει παρόμοια προφίλ
 npm run ml matchmaking   # υπολογίζει πιθανούς συνεργάτες
 npm run ml clustering    # χωρίζει τα προφίλ σε ομάδες
-npm run ml all           # και τα τρία με τη σειρά
+npm run ml personal      # προσωπικές προτάσεις από προβολές και αποθηκεύσεις
+npm run ml all           # όλα με τη σειρά
 npm run benchmark       # πείραμα σε 1,2 εκατ. προφίλ, 3 με 5 λεπτά
 npm run test:pipeline
 ```
