@@ -16,6 +16,9 @@ erDiagram
     users ||--o{ bookmarks : "αποθηκεύει"
     profiles ||--o{ bookmarks : "αποθηκεύεται σε"
     users |o--o{ profiles : "δημιουργεί"
+    profiles ||--o| profile_embeddings : "έχει"
+    profiles ||--o{ profile_terms : "περιέχει"
+    search_terms ||--o{ profile_terms : "εμφανίζεται σε"
     users ||--o{ profile_views : "βλέπει"
     profiles ||--o{ profile_views : "προβάλλεται σε"
     users ||--o{ personal_recommendations : "λαμβάνει"
@@ -55,6 +58,21 @@ erDiagram
         uuid profile_id FK
         double score
         uuid because_profile_id FK
+    }
+    profile_embeddings {
+        uuid profile_id PK, FK
+        text text_hash
+        vector offer
+        vector need
+    }
+    profile_terms {
+        text term PK, FK
+        uuid profile_id PK, FK
+        double weight
+    }
+    search_terms {
+        text term PK
+        double idf
     }
     sources {
         smallint id PK

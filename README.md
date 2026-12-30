@@ -26,7 +26,7 @@ flowchart LR
 | `db/` | Migrations και tests σχήματος | v0.1 |
 | `docs/` | [ER diagram και σχεδιαστικές επιλογές](docs/er-diagram.md) | v0.1 |
 | `mock-sources/` | Τρεις mock πλατφόρμες με διαφορετικά σχήματα | v0.2 |
-| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4, v0.6, v0.7 |
+| `services/pipeline/` | [Connectors και συγχρονισμός](docs/connectors.md), [Spark ML](docs/ml.md) (Python) | v0.2, v0.4, v0.6, v0.7, v0.9 |
 | `apps/api/` | REST API (Fastify, TypeScript) και [ασφάλεια](docs/security.md) | v0.3, v0.5 |
 | `apps/web/` | Site σε React: αναζήτηση, προφίλ, προτάσεις, στατιστικά, λογαριασμός | v0.5 |
 
@@ -98,6 +98,8 @@ npm run ml similarity    # υπολογίζει παρόμοια προφίλ
 npm run ml matchmaking   # υπολογίζει πιθανούς συνεργάτες
 npm run ml clustering    # χωρίζει τα προφίλ σε ομάδες
 npm run ml personal      # προσωπικές προτάσεις από προβολές και αποθηκεύσεις
+npm run model            # κατεβάζει το μοντέλο της αναζήτησης, 135 MB, μία φορά
+npm run ml search        # ευρετήριο για την αναζήτηση με νόημα
 npm run ml all           # όλα με τη σειρά
 npm run benchmark       # πείραμα σε 1,2 εκατ. προφίλ, 3 με 5 λεπτά
 npm run test:pipeline
