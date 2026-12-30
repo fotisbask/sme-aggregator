@@ -41,3 +41,20 @@ def tfidf_vectors(profiles, min_df=2, max_df=0.5, include_sector=False):
     ]).fit(tokens)
     vectors = weights.transform(tokens)
     return vectors, weights.stages[0].vocabulary
+
+
+def search_terms(profiles):
+    text = F.lower(F.concat_ws(
+        " ", "name", "description", "sector",
+        *[F.concat_ws(" ", column) for column in ("services", "skills_offered")],
+    ))
+    words = RegexTokenizer(inputCol="text", outputCol="words", pattern=r"[^\p{L}\p{N}]+", minTokenLength=2)
+    clean = StopWordsRemover(inputCol="words", outputCol="terms")
+    terms = clean.transform(words.transform(profiles.select("id", text.alias("text"))))
+    counts = terms.select("id", F.explode("terms").alias("term")).groupBy("id", "term").count()
+    total = profiles.count()
+    idf = counts.groupBy("term").count().select("term", F.log((F.lit(total) + 1) / (F.col("count") + 1)).alias("idf"))
+    weighted = counts.join(idf, "term").select("term", "id", (F.col("count") * F.col("idf")).alias("tfidf"))
+    lengths = weighted.groupBy("id").agg(F.sqrt(F.sum(F.col("tfidf") ** 2)).alias("length"))
+    normalized = weighted.join(lengths, "id").where("length > 0").select("term", "id", F.col("tfidf") / F.col("length"))
+    return [tuple(row) for row in idf.collect()], [tuple(row) for row in normalized.collect()]
