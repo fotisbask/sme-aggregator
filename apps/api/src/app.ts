@@ -10,12 +10,13 @@ import { notFound } from "./errors.ts";
 import { personalizationRoutes } from "./personalization/routes.ts";
 import { profileRoutes } from "./profiles/routes.ts";
 import { recommendationRoutes } from "./recommendations/routes.ts";
+import type { QueryEncoder } from "./search/encoder.ts";
 import { registerSecurity } from "./security/plugin.ts";
 import type { Vault } from "./security/vault.ts";
 import type { EtlQueue } from "./sync/queue.ts";
 import { syncRoutes } from "./sync/routes.ts";
 
-export type Dependencies = { db: Database; etlQueue: EtlQueue; vault: Vault };
+export type Dependencies = { db: Database; etlQueue: EtlQueue; vault: Vault; encoder?: QueryEncoder | null };
 export type AppOptions = FastifyServerOptions & { https?: { key: string; cert: string }; hsts?: boolean; webRoot?: string };
 
 export async function buildApp(dependencies: Dependencies, { hsts, webRoot, ...options }: AppOptions = {}) {

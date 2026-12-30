@@ -30,14 +30,14 @@ const DETAIL_COLUMNS = `${SUMMARY_COLUMNS},
   p.source_updated_at AS "sourceUpdatedAt",
   p.updated_at AS "updatedAt"`;
 
-const SEARCH_TEXT = `concat_ws(' ', p.name, p.description, p.sector,
+export const SEARCH_TEXT = `concat_ws(' ', p.name, p.description, p.sector,
   array_to_string(p.services, ' '), array_to_string(p.skills_offered, ' '), array_to_string(p.keywords, ' '))`;
 
-function likePattern(word: string) {
+export function likePattern(word: string) {
   return `%${word.replace(/[\\%_]/g, "\\$&")}%`;
 }
 
-function buildFilters(query: ProfileQuery) {
+export function buildFilters(query: ProfileQuery) {
   const conditions = ["p.is_active"];
   const params: unknown[] = [];
   const add = (condition: (placeholder: string) => string, value: unknown) => {
@@ -45,9 +45,6 @@ function buildFilters(query: ProfileQuery) {
     conditions.push(condition(`$${params.length}`));
   };
 
-  for (const word of query.q?.trim().split(/\s+/).filter(Boolean) ?? []) {
-    add((p) => `${SEARCH_TEXT} ILIKE ${p}`, likePattern(word));
-  }
   if (query.type?.length) add((p) => `p.type = ANY(${p}::profile_type[])`, query.type);
   if (query.sector?.length) add((p) => `p.sector = ANY(${p})`, query.sector);
   if (query.region?.length) add((p) => `p.region = ANY(${p})`, query.region);

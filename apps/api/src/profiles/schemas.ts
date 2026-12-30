@@ -10,7 +10,11 @@ export const ProfileType = Type.Union([
 ]);
 
 export const ProfileQuery = Type.Object({
-  q: Type.Optional(Type.String({ maxLength: 200, description: "Λέξεις σε όνομα, περιγραφή, υπηρεσίες, δεξιότητες" })),
+  q: Type.Optional(Type.String({ maxLength: 200, pattern: "^[^\\u0000]*$", description: "Λέξεις ή ελεύθερη περιγραφή αυτού που ψάχνεις" })),
+  side: Type.Union([Type.Literal("offer"), Type.Literal("need")], {
+    default: "offer",
+    description: "offer: ποιος το προσφέρει, need: ποιος το χρειάζεται",
+  }),
   type: Type.Optional(Type.Array(ProfileType)),
   sector: Type.Optional(TextList),
   region: Type.Optional(TextList),
@@ -71,8 +75,17 @@ export const ProfileDetails = Type.Object({
   updatedAt: Timestamp,
 });
 
+export const FoundProfile = Type.Object({
+  ...ProfileSummary.properties,
+  match: Type.Optional(
+    Type.Union([Type.Literal("words"), Type.Literal("meaning")], {
+      description: "Αν βρέθηκε επειδή γράφει τις λέξεις ή επειδή ταιριάζει στο νόημα",
+    }),
+  ),
+});
+
 export const ProfilePage = Type.Object({
-  items: Type.Array(ProfileSummary),
+  items: Type.Array(FoundProfile),
   page: Type.Integer(),
   pageSize: Type.Integer(),
   total: Type.Integer(),
@@ -98,5 +111,6 @@ export const ErrorResponse = Type.Object({
 export type ProfileQuery = Static<typeof ProfileQuery>;
 export type ProfileInput = Static<typeof ProfileInput>;
 export type ProfileSummary = Static<typeof ProfileSummary>;
+export type FoundProfile = Static<typeof FoundProfile>;
 export type ProfileDetails = Static<typeof ProfileDetails>;
 export type Facets = Static<typeof Facets>;

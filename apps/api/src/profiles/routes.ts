@@ -16,6 +16,7 @@ import {
   type StoredProfile,
   updateProfile,
 } from "./repository.ts";
+import { searchProfiles } from "../search/repository.ts";
 import {
   ErrorResponse,
   Facets,
@@ -46,7 +47,7 @@ async function requireEditableProfile(db: Database, id: string, user: User | nul
   if (!canEdit(profile, user)) throw forbidden("Μπορείς να αλλάξεις μόνο τα δικά σου προφίλ");
 }
 
-export const profileRoutes: FastifyPluginAsyncTypebox<Dependencies> = async (app, { db }) => {
+export const profileRoutes: FastifyPluginAsyncTypebox<Dependencies> = async (app, { db, encoder }) => {
   const loadDetails = async (id: string, user: User | null) => {
     const profile = await requireProfile(db, id);
     return { ...profile, editable: canEdit(profile, user) };
@@ -76,7 +77,9 @@ export const profileRoutes: FastifyPluginAsyncTypebox<Dependencies> = async (app
       },
     },
     async (request) => {
-      const { items, total } = await findProfiles(db, request.query);
+      const { items, total } = request.query.q?.trim()
+        ? await searchProfiles(db, encoder, request.query)
+        : await findProfiles(db, request.query);
       return { items, page: request.query.page, pageSize: request.query.pageSize, total };
     },
   );

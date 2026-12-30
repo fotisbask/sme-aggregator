@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { buildApp } from "./app.ts";
+import { loadEncoder } from "./search/encoder.ts";
 import { createVault } from "./security/vault.ts";
 import { createEtlQueue } from "./sync/queue.ts";
 
@@ -24,8 +25,9 @@ const webRoot = projectFile("apps/web/dist");
 
 const db = new pg.Pool({ connectionString: DATABASE_URL, statement_timeout: 10_000 });
 const etlQueue = createEtlQueue(REDIS_URL, REDIS_PASSWORD);
+const encoder = await loadEncoder();
 const app = await buildApp(
-  { db, etlQueue, vault: createVault(APP_SECRET) },
+  { db, etlQueue, vault: createVault(APP_SECRET), encoder },
   {
     https: { key: readFileSync(certificate.key, "utf8"), cert: readFileSync(certificate.cert, "utf8") },
     hsts: ENABLE_HSTS === "true",
@@ -33,6 +35,8 @@ const app = await buildApp(
     logger: { redact: ["req.headers.cookie", "req.headers.authorization"] },
   },
 );
+
+if (!encoder) app.log.warn("Λείπει το μοντέλο, η αναζήτηση γίνεται μόνο με λέξεις. Τρέξε: npm run model");
 
 app.addHook("onClose", async () => {
   await etlQueue.close();

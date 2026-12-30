@@ -2,6 +2,7 @@ import type { InjectOptions } from "fastify";
 import { randomBytes, randomUUID } from "node:crypto";
 import pg from "pg";
 import { type AppOptions, buildApp } from "../src/app.ts";
+import type { QueryEncoder } from "../src/search/encoder.ts";
 import { createVault } from "../src/security/vault.ts";
 import { createEtlQueue } from "../src/sync/queue.ts";
 
@@ -9,13 +10,13 @@ export const PASSWORD = "correct horse battery";
 
 type Method = "GET" | "POST" | "PUT" | "DELETE";
 
-export async function startTestApp(options: AppOptions = {}) {
+export async function startTestApp(options: AppOptions = {}, encoder?: QueryEncoder) {
   const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await db.connect();
   await db.query("BEGIN");
   const etlQueue = createEtlQueue(process.env.REDIS_URL!, process.env.REDIS_PASSWORD, `test-${randomUUID()}`);
   const vault = createVault(randomBytes(32).toString("base64url"));
-  const app = await buildApp({ db, etlQueue, vault }, options);
+  const app = await buildApp({ db, etlQueue, vault, encoder }, options);
   let lastIp = 1;
 
   const { rows } = await db.query(
