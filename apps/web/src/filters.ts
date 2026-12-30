@@ -7,6 +7,7 @@ export function apiQuery(params: URLSearchParams) {
   const query = new URLSearchParams();
   const text = params.get("q")?.trim().slice(0, 200);
   if (text) query.set("q", text);
+  if (text && params.get("side") === "need") query.set("side", "need");
   for (const name of FILTERS) {
     for (const value of params.getAll(name)) query.append(name, value);
   }

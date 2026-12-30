@@ -42,7 +42,7 @@ export function HomePage() {
               id="home-search"
               type="search"
               maxLength={200}
-              placeholder="π.χ. seo ή όνομα"
+              placeholder="π.χ. σχεδιασμός ιστοσελίδας"
               value={text}
               onChange={(event) => setText(event.target.value)}
             />

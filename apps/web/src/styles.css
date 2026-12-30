@@ -1431,3 +1431,31 @@ input::placeholder {
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
+
+.side-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.side-choice button {
+  padding: 0.4rem 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.side-choice button[aria-pressed="true"] {
+  border-color: var(--need);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.match-note {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}

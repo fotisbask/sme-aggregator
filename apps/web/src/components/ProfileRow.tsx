@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { ProfileSummary } from "../api.ts";
+import type { FoundProfile, ProfileSummary } from "../api.ts";
 import { regionLabel, sectorLabel, TYPE_LABELS } from "../labels.ts";
 import { BookmarkButton } from "./BookmarkButton.tsx";
 import { Skills } from "./Skills.tsx";
@@ -15,7 +15,7 @@ export function ProfileFacts({ profile }: { profile: ProfileSummary }) {
   );
 }
 
-export function ProfileRow({ profile }: { profile: ProfileSummary }) {
+export function ProfileRow({ profile }: { profile: FoundProfile }) {
   const path = `/profiles/${profile.id}`;
   return (
     <article className="profile-row">
@@ -24,6 +24,7 @@ export function ProfileRow({ profile }: { profile: ProfileSummary }) {
           <Link to={path}>{profile.name}</Link>
         </h2>
         <ProfileFacts profile={profile} />
+        {profile.match === "meaning" && <p className="match-note">Ταιριάζει στο νόημα, όχι στις λέξεις</p>}
         {profile.description && <p className="clamp">{profile.description}</p>}
         <div className="skill-pair">
           <Skills kind="offer" label="Προσφέρει" skills={profile.skillsOffered} />

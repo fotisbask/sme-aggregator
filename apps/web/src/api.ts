@@ -2,6 +2,7 @@ import type { User } from "../../api/src/auth/schemas.ts";
 import type { Personalization, PersonalRecommendation } from "../../api/src/personalization/schemas.ts";
 import type {
   Facets,
+  FoundProfile,
   ProfileDetails as ApiProfileDetails,
   ProfileInput,
   ProfileSummary,
@@ -24,6 +25,7 @@ export type Source = Json<ApiSource>;
 export type {
   Cluster,
   Facets,
+  FoundProfile,
   Match,
   Partner,
   Personalization,

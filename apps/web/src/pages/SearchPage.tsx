@@ -8,6 +8,11 @@ import { Empty, ErrorMessage, Loading } from "../components/Status.tsx";
 import { apiQuery, currentPage, FILTERS, PAGE_SIZE, toggleFilter, withPage } from "../filters.ts";
 import { countProfiles, formatNumber } from "../labels.ts";
 
+const SIDES = [
+  { value: "offer", label: "Ποιος το προσφέρει" },
+  { value: "need", label: "Ποιος το χρειάζεται" },
+];
+
 export function SearchPage() {
   const [params, setParams] = useSearchParams();
   const [text, setText] = useState(params.get("q") ?? "");
@@ -35,19 +40,27 @@ export function SearchPage() {
     setParams(next);
   };
 
+  const side = params.get("side") === "need" ? "need" : "offer";
+  const chooseSide = (value: string) => {
+    const next = withPage(params, 1);
+    if (value === "need") next.set("side", "need");
+    else next.delete("side");
+    setParams(next, { preventScrollReset: true });
+  };
+
   return (
     <div className="container page">
       <title>Αναζήτηση | Ταίρι</title>
       <h1>Αναζήτηση</h1>
       <form className="search-form" role="search" onSubmit={search}>
         <label htmlFor="search" className="visually-hidden">
-          Όνομα, λέξη, υπηρεσία ή δεξιότητα
+          Τι ψάχνεις;
         </label>
         <input
           id="search"
           type="search"
           maxLength={200}
-          placeholder="Όνομα ή δεξιότητα"
+          placeholder="π.χ. θέλω φωτογραφίες για τα προϊόντα μου"
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
@@ -55,6 +68,15 @@ export function SearchPage() {
           Αναζήτηση
         </button>
       </form>
+      {params.get("q") && (
+        <div className="side-choice" role="group" aria-label="Τι ψάχνεις">
+          {SIDES.map(({ value, label }) => (
+            <button key={value} type="button" aria-pressed={side === value} onClick={() => chooseSide(value)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="search-layout">
         <aside aria-label="Φίλτρα">
@@ -94,7 +116,7 @@ export function SearchPage() {
               </p>
               {results.data.items.length === 0 && (
                 <Empty title="Κανένα προφίλ δεν ταιριάζει">
-                  <p>Βγάλε κάποιο φίλτρο ή δοκίμασε πιο γενική λέξη. Οι δεξιότητες είναι γραμμένες στα αγγλικά.</p>
+                  <p>Βγάλε κάποιο φίλτρο ή περίγραψε αλλιώς αυτό που ψάχνεις.</p>
                 </Empty>
               )}
               {results.data.items.map((profile) => (
