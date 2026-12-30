@@ -1,6 +1,6 @@
 services:
   postgres:
-    # Περιλαμβάνει το pgvector, αν αργότερα αποθηκεύσουμε embeddings
+    # Περιλαμβάνει το pgvector για τα embeddings της αναζήτησης
     image: pgvector/pgvector:pg16
     security_opt: ["no-new-privileges:true"]
     environment:

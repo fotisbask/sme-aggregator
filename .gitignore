@@ -7,3 +7,4 @@ __pycache__/
 spark-warehouse/
 .pytest_cache/
 .certs/
+services/pipeline/models/
