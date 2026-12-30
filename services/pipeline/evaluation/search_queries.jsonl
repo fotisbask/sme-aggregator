@@ -1,0 +1,48 @@
+{"query": "θέλω κάποιον να μου φτιάξει e-shop", "kind": "el", "skills": ["web development", "e-commerce"], "services": ["website development", "website design"], "split": "tune"}
+{"query": "χρειάζομαι λογιστή για την επιχείρησή μου", "kind": "el", "skills": ["accounting"], "services": ["monthly bookkeeping"], "split": "test"}
+{"query": "δικηγόρος για συμβόλαια", "kind": "el", "skills": ["legal advice"], "services": ["contract review"], "split": "tune"}
+{"query": "να βγάζει φωτογραφίες τα προϊόντα μου", "kind": "el", "skills": ["photography"], "services": ["product photography"], "split": "test"}
+{"query": "μετάφραση μενού εστιατορίου", "kind": "el", "skills": ["translation"], "services": ["menu translation"], "split": "tune"}
+{"query": "θέλω να ανέβω στα αποτελέσματα της Google", "kind": "el", "skills": ["seo"], "services": ["seo audits"], "split": "test"}
+{"query": "διαφήμιση στο Instagram και στο Facebook", "kind": "el", "skills": ["social media", "digital marketing"], "services": ["social media campaigns"], "split": "tune"}
+{"query": "σχεδιασμός λογοτύπου", "kind": "el", "skills": ["graphic design"], "services": ["brand identity"], "split": "test"}
+{"query": "εφαρμογή για κινητά", "kind": "el", "skills": ["mobile development"], "services": ["app development", "mobile applications"], "split": "tune"}
+{"query": "προστασία από χάκερ", "kind": "el", "skills": ["cybersecurity"], "services": [], "split": "test"}
+{"query": "τεχνητή νοημοσύνη και προβλέψεις", "kind": "el", "skills": ["machine learning"], "services": ["demand forecasting"], "split": "tune"}
+{"query": "αποθήκη και μεταφορά εμπορευμάτων", "kind": "el", "skills": ["logistics", "supply chain"], "services": ["warehousing", "freight forwarding"], "split": "test"}
+{"query": "φωτοβολταϊκά στη στέγη", "kind": "el", "skills": ["renewable energy"], "services": ["solar panel installation"], "split": "tune"}
+{"query": "μαθήματα ξένων γλωσσών", "kind": "el", "skills": [], "services": ["language courses", "language exchange app"], "split": "test"}
+{"query": "διαμονή σε παραδοσιακό ξενώνα", "kind": "el", "skills": ["hospitality"], "services": ["guesthouse accommodation", "boutique hotel stays"], "split": "tune"}
+{"query": "μέλι από τοπικούς παραγωγούς", "kind": "el", "skills": [], "services": ["organic honey"], "split": "test"}
+{"query": "ελαιόλαδο", "kind": "el", "skills": [], "services": ["extra virgin olive oil"], "split": "tune"}
+{"query": "φυσικοθεραπεία", "kind": "el", "skills": [], "services": ["physiotherapy sessions", "remote physiotherapy app"], "split": "test"}
+{"query": "βίντεο για να προωθήσω την επιχείρηση", "kind": "el", "skills": ["video production"], "services": ["promotional videos"], "split": "tune"}
+{"query": "κείμενα για το blog μου", "kind": "el", "skills": ["copywriting"], "services": ["blog articles", "product descriptions"], "split": "test"}
+{"query": "βοήθεια για να βρω επενδυτές", "kind": "el", "skills": ["fundraising"], "services": ["pitch deck review"], "split": "tune"}
+{"query": "οδοντίατρος", "kind": "el", "skills": [], "services": ["dental care"], "split": "test"}
+{"query": "χειροποίητα κοσμήματα", "kind": "el", "skills": [], "services": ["handmade jewellery"], "split": "tune"}
+{"query": "ανάλυση δεδομένων πωλήσεων", "kind": "el", "skills": ["data analysis"], "services": ["sales dashboards"], "split": "test"}
+{"query": "somebody to keep my books and file taxes", "kind": "en", "skills": ["accounting"], "services": ["monthly bookkeeping"], "split": "tune"}
+{"query": "build an online shop", "kind": "en", "skills": ["web development", "e-commerce"], "services": ["website development"], "split": "test"}
+{"query": "lawyer", "kind": "en", "skills": ["legal advice"], "services": ["contract review"], "split": "tune"}
+{"query": "protect our systems from attackers", "kind": "en", "skills": ["cybersecurity"], "services": [], "split": "test"}
+{"query": "iphone and android programmer", "kind": "en", "skills": ["mobile development"], "services": ["app development", "mobile applications"], "split": "tune"}
+{"query": "rank higher on google", "kind": "en", "skills": ["seo"], "services": ["seo audits"], "split": "test"}
+{"query": "pictures of my merchandise", "kind": "en", "skills": ["photography"], "services": ["product photography"], "split": "tune"}
+{"query": "artificial intelligence", "kind": "en", "skills": ["machine learning"], "services": [], "split": "test"}
+{"query": "move our servers to aws", "kind": "en", "skills": ["cloud infrastructure"], "services": ["cloud migration", "server maintenance"], "split": "tune"}
+{"query": "place to sleep near the sea", "kind": "en", "skills": ["hospitality"], "services": ["guesthouse accommodation", "boutique hotel stays"], "split": "test"}
+{"query": "teeth cleaning", "kind": "en", "skills": [], "services": ["dental care"], "split": "tune"}
+{"query": "someone who can draw a logo", "kind": "en", "skills": ["graphic design"], "services": ["brand identity"], "split": "test"}
+{"query": "parcel shipping", "kind": "en", "skills": ["logistics"], "services": ["courier services", "last mile delivery"], "split": "tune"}
+{"query": "greek cheese", "kind": "en", "skills": [], "services": ["feta and dairy products"], "split": "test"}
+{"query": "vineyard", "kind": "en", "skills": [], "services": ["local wine production", "wine tasting tours"], "split": "tune"}
+{"query": "find investors for my startup", "kind": "en", "skills": ["fundraising"], "services": ["pitch deck review"], "split": "test"}
+{"query": "machine learning", "kind": "term", "skills": ["machine learning"], "services": [], "split": "tune"}
+{"query": "seo", "kind": "term", "skills": ["seo"], "services": ["seo audits"], "split": "test"}
+{"query": "solar panel installation", "kind": "term", "skills": [], "services": ["solar panel installation"], "split": "tune"}
+{"query": "web development", "kind": "term", "skills": ["web development"], "services": ["website development"], "split": "test"}
+{"query": "organic honey", "kind": "term", "skills": [], "services": ["organic honey"], "split": "tune"}
+{"query": "translation", "kind": "term", "skills": ["translation"], "services": ["menu translation", "website translation"], "split": "test"}
+{"query": "cnc machining", "kind": "term", "skills": [], "services": ["cnc machining"], "split": "tune"}
+{"query": "accounting", "kind": "term", "skills": ["accounting"], "services": ["monthly bookkeeping"], "split": "test"}

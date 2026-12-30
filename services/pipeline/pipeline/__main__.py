@@ -21,7 +21,7 @@ def build_parser():
     sync.add_argument("--file", help="read a local CSV export instead of calling the platform (freelancemarket)")
 
     ml = commands.add_parser("ml", help="run a Spark ML scenario and store its results")
-    ml.add_argument("scenario", choices=["similarity", "matchmaking", "clustering", "personal", "all"])
+    ml.add_argument("scenario", choices=["similarity", "matchmaking", "clustering", "personal", "search", "all"])
     ml.add_argument("-k", type=int, default=10, help="results per profile (similarity, matchmaking)")
 
     benchmark = commands.add_parser("benchmark", help="compare exact and approximate search on synthetic profiles")
@@ -29,6 +29,8 @@ def build_parser():
     benchmark.add_argument("--queries", type=int, default=500)
 
     commands.add_parser("evaluate-personal", help="measure personal recommendations on simulated users")
+
+    commands.add_parser("evaluate-search", help="compare TF-IDF, embeddings and hybrid search")
 
     commands.add_parser("worker", help="wait for sync jobs from the queue and run them")
     commands.add_parser("sources", help="list available connectors")
@@ -45,6 +47,7 @@ def main(argv=None):
         from .ml.clustering import run_clustering
         from .ml.matchmaking import run_matchmaking
         from .ml.personalization import run_personalization
+        from .ml.search_index import run_search_index
         from .ml.similarity import run_similarity
 
         scenarios = {
@@ -52,6 +55,7 @@ def main(argv=None):
             "matchmaking": lambda: run_matchmaking(args.k),
             "clustering": run_clustering,
             "personal": run_personalization,
+            "search": run_search_index,
         }
         for name in scenarios if args.scenario == "all" else [args.scenario]:
             metrics = scenarios[name]()
@@ -76,6 +80,13 @@ def main(argv=None):
 
         for users, scores in run_evaluation().items():
             print(f"users={users}", " ".join(f"{name}={value:.3f}" for name, value in scores.items()))
+        return 0
+
+    if args.command == "evaluate-search":
+        from .ml.search_eval import run_evaluation
+
+        for name, scores in run_evaluation().items():
+            print(f"{name:28}", " ".join(f"{group}={value:.3f}" for group, value in scores.items()))
         return 0
 
     if args.command == "worker":
