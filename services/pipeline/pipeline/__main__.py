@@ -63,11 +63,11 @@ def main(argv=None):
         from .ml.benchmark import run_benchmark
 
         metrics = run_benchmark(args.size, args.queries)
-        print(f"{'method':18}{'settings':30}{'recall':>8}{'ms':>9}{'p95':>9}{'speedup':>9}")
-        print(f"{'exact':18}{'':30}{1:8.4f}{metrics['exact']['ms']:9.3f}{metrics['exact']['p95_ms']:9.3f}{1:9.1f}")
+        print(f"{'method':18}{'settings':30}{'recall':>8}{'ms':>9}{'p95':>9}{'speedup':>9}{'MB':>8}")
+        print(f"{'exact':18}{'':30}{1:8.4f}{metrics['exact']['ms']:9.3f}{metrics['exact']['p95_ms']:9.3f}{1:9.1f}{metrics['exact']['memory_mb']:8.0f}")
         for row in metrics["methods"]:
             settings = " ".join(f"{key}={value}" for key, value in row["settings"].items())
-            print(f"{row['method']:18}{settings:30}{row['recall']:8.4f}{row['ms']:9.3f}{row['p95_ms']:9.3f}{row['speedup']:9.1f}")
+            print(f"{row['method']:18}{settings:30}{row['recall']:8.4f}{row['ms']:9.3f}{row['p95_ms']:9.3f}{row['speedup']:9.1f}{row['memory_mb']:8.0f}")
         print("Spark built-in LSH:", metrics["spark_builtin"])
         return 0
 

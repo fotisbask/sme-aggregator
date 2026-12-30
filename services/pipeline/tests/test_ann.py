@@ -2,7 +2,16 @@ import pytest
 
 np = pytest.importorskip("numpy")
 
-from pipeline.ml.ann import ExactSearch, HashIndex, Hyperplanes, RegionIndex, RegionRanker, best
+from pipeline.ml.ann import (
+    CompressedRegionIndex,
+    ExactSearch,
+    HashIndex,
+    Hyperplanes,
+    ProductQuantizer,
+    RegionIndex,
+    RegionRanker,
+    best,
+)
 from pipeline.ml.synthetic import DIMENSIONS, ProfileSampler
 
 K = 10
@@ -86,3 +95,37 @@ def test_trained_ranker_finds_at_least_as_much_as_nearest_center(data):
     neighbours = np.stack([index.search(vector, K + 1, probes=64)[0][1:] for vector in sample])
     index.ranker = RegionRanker.trained(centers, sample, regions[neighbours], seed=1)
     assert recall(lambda q: index.search(q, K, probes=2), queries, truth) > before
+
+
+@pytest.fixture(scope="module")
+def compressed(data):
+    vectors, _, _ = data
+    centers = vectors[:32]
+    regions = (vectors @ centers.T).argmax(axis=1)
+    residuals = vectors - centers[regions]
+    quantizer = ProductQuantizer.trained(residuals[:5000], 16, seed=1)
+    ranker = RegionRanker.nearest_center(centers)
+    return CompressedRegionIndex(regions, ranker, quantizer, quantizer.encode(residuals), vectors)
+
+
+def test_reranking_recovers_what_compression_loses(data, compressed):
+    _, queries, truth = data
+    without, some, many = (
+        recall(lambda q: compressed.search(q, K, 32, rerank), queries, truth) for rerank in (0, 100, 20_000)
+    )
+    assert without < some <= many == 1.0
+
+
+def test_compressed_scores_are_close_to_the_real_ones(data, compressed):
+    vectors, queries, _ = data
+    regions, quantizer, ranker = np.empty(len(vectors), int), compressed.quantizer, compressed.ranker
+    regions[compressed.order] = np.repeat(np.arange(32), np.diff(compressed.offsets))
+    codes = quantizer.encode(vectors[:200] - ranker.weights[regions[:200]])
+    table = quantizer.table(queries[0])
+    estimated = ranker.weights[regions[:200]] @ queries[0] + table[np.arange(16), codes].sum(axis=1)
+    assert np.corrcoef(estimated, vectors[:200] @ queries[0])[0, 1] > 0.9
+
+
+def test_compressed_index_needs_much_less_memory(data, compressed):
+    assert compressed.codes.nbytes * 16 == data[0].nbytes
+    assert compressed.memory() < ExactSearch(data[0]).memory() / 5

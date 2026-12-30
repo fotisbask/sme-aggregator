@@ -8,7 +8,15 @@ from pyspark.ml.clustering import KMeans
 from pyspark.ml.feature import BucketedRandomProjectionLSH
 from pyspark.ml.linalg import Vectors
 
-from .ann import ExactSearch, HashIndex, Hyperplanes, RegionIndex, RegionRanker
+from .ann import (
+    CompressedRegionIndex,
+    ExactSearch,
+    HashIndex,
+    Hyperplanes,
+    ProductQuantizer,
+    RegionIndex,
+    RegionRanker,
+)
 from .runs import ml_run
 from .spark import create_session
 from .synthetic import DIMENSIONS, ProfileSampler, normalize
@@ -18,6 +26,7 @@ BITS = 16
 REGIONS = 1024
 HASH_SETTINGS = [(4, 4), (8, 4), (8, 8), (16, 8), (16, 12)]
 REGION_SETTINGS = [1, 2, 4, 8, 16, 32]
+COMPRESSED_SETTINGS = {16: [(8, 0), (16, 200), (16, 1000)], 32: [(8, 0), (8, 100), (16, 200)]}
 PARTITION_SIZE = 50_000
 TRAINING_QUERIES = 40_000
 
@@ -56,6 +65,20 @@ def vector_frame(spark, vectors):
 def learn_regions(spark, sample, regions, seed):
     model = KMeans(k=regions, seed=seed, distanceMeasure="cosine", maxIter=15).fit(vector_frame(spark, sample).cache())
     return normalize(np.array(model.clusterCenters(), np.float32))
+
+
+def compress(spark, partitions, folder, sample, index, parts, seed, full_vectors):
+    centers = index.ranker.weights
+    residuals = sample - centers[(sample @ centers.T).argmax(axis=1)]
+    quantizer = ProductQuantizer.trained(residuals, parts, seed)
+    shared = spark.sparkContext.broadcast((centers, quantizer))
+
+    def encode(vectors):
+        centers, quantizer = shared.value
+        return quantizer.encode(vectors - centers[(vectors @ centers.T).argmax(axis=1)])
+
+    codes = for_each_part(spark, partitions, folder, "pq", encode)
+    return CompressedRegionIndex(index.regions, index.ranker, quantizer, codes, full_vectors)
 
 
 def train_ranker(index, sample, k, seed):
@@ -127,12 +150,13 @@ def run_benchmark(size=1_200_000, query_count=500, k=10, seed=11):
 
             exact_index = ExactSearch(vectors)
             exact, truth = measure(lambda query: exact_index.search(query, k), queries)
+            exact["memory_mb"] = exact_index.memory()
             methods = []
 
-            def add(method, settings, search):
+            def add(method, settings, memory, search):
                 result, _ = measure(search, queries, truth)
                 result["speedup"] = round(exact["ms"] / result["ms"], 1)
-                methods.append({"method": method, "settings": settings, **result})
+                methods.append({"method": method, "settings": settings, "memory_mb": memory, **result})
 
             def hash_index(planes):
                 shared = spark.sparkContext.broadcast(planes)
@@ -147,7 +171,8 @@ def run_benchmark(size=1_200_000, query_count=500, k=10, seed=11):
                 index = timed(method, lambda: hash_index(create()))
                 for tables, probes in HASH_SETTINGS:
                     buckets = len(index.buckets(0, queries[0], probes))
-                    add(method, {"tables": tables, "buckets": buckets}, lambda q: index.search(q, k, tables, probes))
+                    add(method, {"tables": tables, "buckets": buckets}, index.memory(tables),
+                        lambda q: index.search(q, k, tables, probes))
                 del index
 
             def region_index():
@@ -160,11 +185,23 @@ def run_benchmark(size=1_200_000, query_count=500, k=10, seed=11):
 
             index = timed("regions", region_index)
             for probes in REGION_SETTINGS:
-                add("regions", {"probes": probes}, lambda q: index.search(q, k, probes))
+                add("regions", {"probes": probes}, index.memory(), lambda q: index.search(q, k, probes))
+
+            np.save(folder / "full.npy", vectors)
+            full_vectors = np.load(folder / "full.npy", mmap_mode="r")
+            for parts, settings in COMPRESSED_SETTINGS.items():
+                compressed = timed(
+                    f"ivf_pq_{parts}",
+                    lambda: compress(spark, partitions, folder, sample, index, parts, seed, full_vectors),
+                )
+                for probes, rerank in settings:
+                    add("ivf_pq", {"parts": parts, "probes": probes, "rerank": rerank}, compressed.memory(),
+                        lambda q: compressed.search(q, k, probes, rerank))
+                del compressed
 
             index.ranker = timed("learned_regions", lambda: train_ranker(index, sample[:TRAINING_QUERIES], k, seed))
             for probes in REGION_SETTINGS:
-                add("learned_regions", {"probes": probes}, lambda q: index.search(q, k, probes))
+                add("learned_regions", {"probes": probes}, index.memory(), lambda q: index.search(q, k, probes))
             del index
 
             builtin_size = min(100_000, size)

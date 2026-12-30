@@ -15,12 +15,19 @@ def group_by_value(values, groups):
     return order, offsets
 
 
+def megabytes(*arrays):
+    return round(sum(array.nbytes for array in arrays) / 1e6, 1)
+
+
 # Συγκρίνει με όλα τα προφίλ. Αργό (~32 ms) αλλά δεν χάνει ποτέ τίποτα,
 # οπότε με αυτό ελέγχουμε πόσα σωστά βρήκαν οι υπόλοιποι.
 class ExactSearch:
     def __init__(self, vectors):
         self.vectors = vectors
         self.ids = np.arange(len(vectors))
+
+    def memory(self):
+        return megabytes(self.vectors)
 
     def search(self, query, k):
         return best(self.ids, self.vectors @ query, k), len(self.ids)
@@ -40,7 +47,7 @@ class Hyperplanes:
         return cls(normals, np.zeros((tables, bits), np.float32))
 
     # LSH με μάθηση: οι τομές βγαίνουν από τα δεδομένα (PCA + ITQ).
-    # Ίδιο περίπου ποσοστό με το απλό, αλλά κοιτάει λιγότερα προφίλ. Στο 98,7% ήταν ~1,4 φορές πιο γρήγορο.
+    # Ίδιο περίπου ποσοστό με το απλό, αλλά κοιτάει λιγότερα προφίλ. Στο 98,7% ήταν ~1,3 φορές πιο γρήγορο.
     @classmethod
     def learned(cls, sample, tables, bits, seed, iterations=30):
         rng = np.random.default_rng(seed)
@@ -82,6 +89,9 @@ class HashIndex:
         pairs = nearest[: min(probes // 2, 5)]
         flips = [0, *nearest, *(pairs[i] | pairs[j] for i in range(len(pairs)) for j in range(i))]
         return [code ^ flip for flip in flips]
+
+    def memory(self, tables):
+        return megabytes(self.vectors, *(array for table in self.tables[:tables] for array in table))
 
     def search(self, query, k, tables, probes):
         found = []
@@ -134,7 +144,7 @@ class RegionRanker:
 
 
 # Περιοχές από k-means, ψάχνουμε μόνο στις πιο κοντινές.
-# Ο καλύτερος συνολικά: 99,4% σε ~0,35 ms, περίπου 90 φορές πιο γρήγορα από το να τα δούμε όλα.
+# Ο καλύτερος συνολικά: 99,4% σε ~0,35 ms, περίπου 85 φορές πιο γρήγορα από το να τα δούμε όλα.
 class RegionIndex:
     def __init__(self, vectors, regions, ranker):
         self.ranker = ranker
@@ -142,8 +152,70 @@ class RegionIndex:
         self.order, self.offsets = group_by_value(regions, len(ranker.bias))
         self.vectors = vectors[self.order]
 
+    def memory(self):
+        return megabytes(self.vectors, self.order, self.offsets, self.ranker.weights)
+
     def search(self, query, k, probes):
         slices = [slice(self.offsets[r], self.offsets[r + 1]) for r in self.ranker.top(query, probes)]
         ids = np.concatenate([self.order[part] for part in slices])
         scores = np.concatenate([self.vectors[part] @ query for part in slices])
         return best(ids, scores, k), len(ids)
+
+
+# PQ: κόβει το διάνυσμα σε κομμάτια και κρατάει για το καθένα μόνο τον αριθμό του πιο κοντινού από 256 πρότυπα.
+class ProductQuantizer:
+    def __init__(self, codebooks):
+        self.codebooks = codebooks
+
+    @classmethod
+    def trained(cls, sample, parts, seed, codes=256, iterations=15):
+        rng = np.random.default_rng(seed)
+        return cls(np.stack([_kmeans(block, codes, iterations, rng) for block in np.split(sample, parts, axis=1)]))
+
+    def encode(self, vectors):
+        blocks = np.split(vectors, len(self.codebooks), axis=1)
+        return np.stack([_nearest(block, book) for block, book in zip(blocks, self.codebooks)], axis=1).astype(np.uint8)
+
+    def table(self, query):
+        return np.einsum("mcd,md->mc", self.codebooks, query.reshape(len(self.codebooks), -1))
+
+
+def _nearest(points, centers):
+    return (points @ centers.T - (centers**2).sum(axis=1) / 2).argmax(axis=1)
+
+
+def _kmeans(points, count, iterations, rng):
+    centers = points[rng.choice(len(points), count, replace=False)].copy()
+    for _ in range(iterations):
+        order, offsets = group_by_value(_nearest(points, centers), count)
+        filled = np.flatnonzero(np.diff(offsets))
+        centers[filled] = np.add.reduceat(points[order], offsets[filled]) / np.diff(offsets)[filled, None]
+    return centers
+
+
+# IVF-PQ: ίδιες περιοχές, αλλά στη μνήμη μένουν μόνο οι κωδικοί του PQ.
+# Θέλει 24 MB αντί για 307 και βρίσκει το 98%. Χωρίς επανέλεγχο με τα
+# κανονικά διανύσματα πέφτει στο 39%.
+class CompressedRegionIndex:
+    def __init__(self, regions, ranker, quantizer, codes, full_vectors):
+        self.ranker = ranker
+        self.quantizer = quantizer
+        self.order, self.offsets = group_by_value(regions, len(ranker.bias))
+        self.codes = np.asfortranarray(codes[self.order])
+        self.full_vectors = full_vectors
+
+    def memory(self):
+        return megabytes(self.codes, self.order, self.offsets, self.ranker.weights, self.quantizer.codebooks)
+
+    def search(self, query, k, probes, rerank):
+        regions = self.ranker.top(query, probes)
+        slices = [slice(self.offsets[r], self.offsets[r + 1]) for r in regions]
+        ids = np.concatenate([self.order[part] for part in slices])
+        sizes = [part.stop - part.start for part in slices]
+        scores = np.repeat(self.ranker.weights[regions] @ query, sizes)
+        for column, products in enumerate(self.quantizer.table(query)):
+            scores += products[np.concatenate([self.codes[part, column] for part in slices])]
+        if rerank == 0:
+            return best(ids, scores, k), len(ids)
+        likely = np.sort(best(ids, scores, rerank))
+        return best(likely, self.full_vectors[likely] @ query, k), len(ids)
