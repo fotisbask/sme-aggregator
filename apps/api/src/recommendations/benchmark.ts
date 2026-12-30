@@ -5,6 +5,7 @@ const Timing = {
   ms: Type.Number({ description: "Διάμεσος χρόνος ανά ερώτημα" }),
   p95_ms: Type.Number(),
   candidates: Type.Integer({ description: "Πόσα διανύσματα συγκρίθηκαν κατά μέσο όρο" }),
+  memory_mb: Type.Optional(Type.Number({ description: "Μνήμη που χρειάζεται το ευρετήριο" })),
 };
 
 export const Benchmark = Type.Object({

@@ -95,7 +95,7 @@ test("το πείραμα αναζήτησης δίνει 404 πριν τρέξ�
   await db.query("DELETE FROM ml_runs WHERE scenario = 'benchmark'");
   assert.equal((await request("GET", "/api/search-benchmark")).status, 404);
 
-  const timing = { ms: 1.5, p95_ms: 2, candidates: 100 };
+  const timing = { ms: 1.5, p95_ms: 2, candidates: 100, memory_mb: 307 };
   const params = { size: 1_200_000, queries: 500, k: 10, dimensions: 64, seed: 1 };
   const methods = [{ method: "lsh", settings: { tables: 4, probes: 2 }, recall: 0.9, speedup: 20, ...timing }];
   await db.query(

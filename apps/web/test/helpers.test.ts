@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fastestAt, logScale } from "../src/benchmark.ts";
+import { fastestAt, linesOf, logScale } from "../src/benchmark.ts";
 import { apiQuery, toggleFilter, withPage } from "../src/filters.ts";
 import { safeEmail, safeReturnPath, safeUrl } from "../src/links.ts";
 
@@ -55,4 +55,18 @@ test("ο λογαριθμικός άξονας μοιράζει ίσα τις δ
   const { ticks, at } = logScale([0.1, 33], 0, 300);
   assert.deepEqual(ticks, [0.1, 1, 10, 100]);
   assert.deepEqual([0.1, 1, 10, 100].map((value) => Math.round(at(value))), [0, 100, 200, 300]);
+});
+
+test("το IVF-PQ σχεδιάζεται με μία γραμμή ανά βαθμό συμπίεσης", () => {
+  const row = (parts: number, ms: number) => ({
+    method: "ivf_pq",
+    settings: { parts },
+    ms,
+    recall: 1,
+    p95_ms: ms,
+    speedup: 1,
+    candidates: 1,
+  });
+  const lines = linesOf([row(16, 3), row(32, 2), row(16, 1)], "ivf_pq");
+  assert.deepEqual(lines.map((line) => line.map(({ ms }) => ms)), [[1, 3], [2]]);
 });

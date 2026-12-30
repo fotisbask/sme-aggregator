@@ -10,6 +10,7 @@
   --match: #14633f;
   --match-mist: #dcefe5;
   --region: #c2571a;
+  --compressed: #8a2f9e;
   --danger: #b3261e;
   --display: "Geologica Variable", system-ui, sans-serif;
   --body: "Commissioner Variable", system-ui, sans-serif;
@@ -1233,6 +1234,10 @@ input::placeholder {
   background: var(--region);
 }
 
+.bar.ivf_pq {
+  background: var(--compressed);
+}
+
 .series {
   --series: var(--ink);
 }
@@ -1245,6 +1250,10 @@ input::placeholder {
 .series.regions,
 .series.learned_regions {
   --series: var(--region);
+}
+
+.series.ivf_pq {
+  --series: var(--compressed);
 }
 
 .recall-chart .legend {

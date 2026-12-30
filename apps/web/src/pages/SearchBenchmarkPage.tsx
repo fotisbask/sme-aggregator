@@ -2,13 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
 import { api, type Benchmark } from "../api.ts";
-import { fastestAt, logScale, type Measurement, METHODS, TARGET_RECALL } from "../benchmark.ts";
+import { fastestAt, linesOf, logScale, type Measurement, METHODS, TARGET_RECALL } from "../benchmark.ts";
 import { ErrorMessage, Loading } from "../components/Status.tsx";
 import { formatNumber } from "../labels.ts";
 
 const decimal = new Intl.NumberFormat("el-GR", { maximumSignificantDigits: 2 });
 const percent = new Intl.NumberFormat("el-GR", { style: "percent", maximumFractionDigits: 1 });
 const time = (ms: number) => `${decimal.format(ms)} ms`;
+const megabytes = (value: number) => `${formatNumber(Math.round(value))} MB`;
 const methodName = (id: string) => METHODS.find((method) => method.id === id)?.name ?? id;
 
 export function SearchBenchmarkPage() {
@@ -26,6 +27,7 @@ export function SearchBenchmarkPage() {
         συγκρίνουν λίγα, με αντάλλαγμα να χάνουν μερικά σωστά.
       </p>
       <Comparison data={data} />
+      {data.exact.memory_mb && <MemoryComparison data={data} full={data.exact.memory_mb} />}
       <section className="benchmark-section">
         <h2>Χρόνος και ακρίβεια όσο αλλάζουν οι ρυθμίσεις</h2>
         <p className="section-intro">
@@ -95,6 +97,31 @@ function Comparison({ data }: { data: Benchmark }) {
   );
 }
 
+function MemoryComparison({ data, full }: { data: Benchmark; full: number }) {
+  const rows = METHODS.flatMap(({ id, name }) => {
+    const row = fastestAt(data.methods, id);
+    return row?.memory_mb ? [{ id, name, memory: row.memory_mb }] : [];
+  });
+  const max = Math.max(full, ...rows.map((row) => row.memory));
+  return (
+    <section className="benchmark-section">
+      <h2>Μνήμη που χρειάζεται</h2>
+      <p className="section-intro">Για τις ίδιες ρυθμίσεις. Το IVF-PQ κρατά τα πλήρη διανύσματα στον δίσκο.</p>
+      <ul className="time-bars">
+        {[{ id: "exact", name: "Σύγκριση με όλα", memory: full }, ...rows].map((row) => (
+          <li key={row.id}>
+            <span>{row.name}</span>
+            <span className="time-bar">
+              <span className={`bar ${row.id}`} style={{ width: `${(row.memory / max) * 100}%` }} />
+            </span>
+            <span>{megabytes(row.memory)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 const WIDTH = 760;
 const HEIGHT = 400;
 const LEFT = 56;
@@ -105,8 +132,9 @@ const BOTTOM = 52;
 function RecallChart({ data }: { data: Benchmark }) {
   const [active, setActive] = useState<Measurement | null>(null);
   const x = logScale([...data.methods.map((row) => row.ms), data.exact.ms], LEFT, WIDTH - RIGHT);
-  const floor = Math.floor(Math.min(...data.methods.map((row) => row.recall)) * 20) / 20;
-  const step = 1 - floor > 0.3 ? 0.1 : 0.05;
+  const lowest = Math.min(...data.methods.map((row) => row.recall));
+  const step = lowest < 0.7 ? 0.1 : 0.05;
+  const floor = Math.floor(lowest / step) * step;
   const levels = Array.from({ length: Math.round((1 - floor) / step) + 1 }, (_, i) => 1 - i * step);
   const y = (recall: number) => TOP + ((1 - recall) / (1 - floor)) * (HEIGHT - TOP - BOTTOM);
 
@@ -140,11 +168,13 @@ function RecallChart({ data }: { data: Benchmark }) {
               Χρόνος ανά αναζήτηση, κάθε βήμα είναι 10 φορές πιο αργό
             </text>
             {METHODS.map(({ id }) => {
-              const rows = data.methods.filter((row) => row.method === id).sort((a, b) => a.ms - b.ms);
+              const lines = linesOf(data.methods, id);
               return (
                 <g key={id} className={`series ${id}`}>
-                  <polyline points={rows.map((row) => `${x.at(row.ms)},${y(row.recall)}`).join(" ")} />
-                  {rows.map((row) => (
+                  {lines.map((rows, index) => (
+                    <polyline key={index} points={rows.map((row) => `${x.at(row.ms)},${y(row.recall)}`).join(" ")} />
+                  ))}
+                  {lines.flat().map((row) => (
                     <g
                       key={JSON.stringify(row.settings)}
                       tabIndex={0}
@@ -181,10 +211,13 @@ function RecallChart({ data }: { data: Benchmark }) {
   );
 }
 
-const settingsLabel = ({ settings }: Measurement) =>
-  settings.tables === undefined
-    ? `${settings.probes} ${settings.probes === 1 ? "περιοχή" : "περιοχές"}`
-    : `${settings.tables} πίνακες, ${settings.buckets} κάδοι στον καθένα`;
+function settingsLabel({ settings }: Measurement) {
+  if (settings.tables !== undefined) return `${settings.tables} πίνακες, ${settings.buckets} κάδοι στον καθένα`;
+  const regions = `${settings.probes} ${settings.probes === 1 ? "περιοχή" : "περιοχές"}`;
+  if (settings.parts === undefined) return regions;
+  const rerank = settings.rerank ? `επανέλεγχος ${settings.rerank}` : "χωρίς επανέλεγχο";
+  return `${settings.parts} κομμάτια, ${regions}, ${rerank}`;
+}
 
 const describe = (row: Measurement) =>
   `${methodName(row.method)}, ${settingsLabel(row)}: ${percent.format(row.recall)} σωστά σε ${time(row.ms)}`;
@@ -202,6 +235,7 @@ function MeasurementTable({ data }: { data: Benchmark }) {
             <th scope="col">Χρόνος</th>
             <th scope="col">Χρόνος p95</th>
             <th scope="col">Συγκρίθηκαν</th>
+            <th scope="col">Μνήμη</th>
           </tr>
         </thead>
         <tbody>
@@ -212,6 +246,7 @@ function MeasurementTable({ data }: { data: Benchmark }) {
             <td>{time(data.exact.ms)}</td>
             <td>{time(data.exact.p95_ms)}</td>
             <td>{share(data.exact.candidates)}</td>
+            <td>{data.exact.memory_mb ? megabytes(data.exact.memory_mb) : "–"}</td>
           </tr>
           {data.methods.map((row) => (
             <tr key={row.method + JSON.stringify(row.settings)}>
@@ -221,6 +256,7 @@ function MeasurementTable({ data }: { data: Benchmark }) {
               <td>{time(row.ms)}</td>
               <td>{time(row.p95_ms)}</td>
               <td>{share(row.candidates)}</td>
+              <td>{row.memory_mb ? megabytes(row.memory_mb) : "–"}</td>
             </tr>
           ))}
         </tbody>

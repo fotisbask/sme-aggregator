@@ -11,16 +11,30 @@ export const METHODS = [
     name: "LSH με μάθηση",
     about: "Οι τομές δεν είναι τυχαίες, τις μαθαίνει ένα μοντέλο από τα ίδια τα δεδομένα.",
   },
-  { id: "regions", name: "Περιοχές", about: "Το k-means χωρίζει τα προφίλ σε περιοχές και ψάχνουμε στις πιο κοντινές." },
+  { id: "regions", name: "Περιοχές (IVF)", about: "Το k-means χωρίζει τα προφίλ σε περιοχές και ψάχνουμε στις πιο κοντινές." },
   {
     id: "learned_regions",
     name: "Περιοχές με μάθηση",
     about: "Ένας ταξινομητής προβλέπει σε ποιες περιοχές βρίσκονται οι απαντήσεις.",
   },
+  {
+    id: "ivf_pq",
+    name: "IVF-PQ",
+    about:
+      "Ίδιες περιοχές, αλλά κάθε προφίλ συμπιέζεται σε λίγους αριθμούς. Οι καλύτεροι υποψήφιοι ξαναελέγχονται με τα πλήρη στοιχεία τους από τον δίσκο.",
+  },
 ] as const;
 
 export function fastestAt(methods: Measurement[], method: string, recall = TARGET_RECALL) {
   return methods.filter((row) => row.method === method && row.recall >= recall).sort((a, b) => a.ms - b.ms)[0];
+}
+
+export function linesOf(methods: Measurement[], method: string) {
+  const lines = new Map<number | undefined, Measurement[]>();
+  for (const row of methods.filter((candidate) => candidate.method === method).sort((a, b) => a.ms - b.ms)) {
+    lines.set(row.settings.parts, [...(lines.get(row.settings.parts) ?? []), row]);
+  }
+  return [...lines.values()];
 }
 
 export function logScale(values: number[], start: number, end: number) {
